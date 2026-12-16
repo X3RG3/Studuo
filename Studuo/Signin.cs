@@ -1,0 +1,128 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Studuo
+{
+    public partial class Signin : Form
+    {
+        public Signin()
+        {
+            InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string userId = textBox1.Text.Trim();
+            string userPassword = textBox2.Text;
+
+            if (!radioButton1.Checked && !radioButton2.Checked && !radioButton3.Checked)
+            {
+                MessageBox.Show("Please select a login type.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(userId) && string.IsNullOrWhiteSpace(userPassword))
+            {
+                MessageBox.Show("Please enter both Id and Password.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            else if (string.IsNullOrWhiteSpace(userPassword))
+            {
+                MessageBox.Show("Please enter your Password.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            else if (string.IsNullOrWhiteSpace(userId))
+            {
+                MessageBox.Show("Please enter your Id.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            
+            if (!int.TryParse(userId, out int id))
+            {
+                MessageBox.Show("Id must be a number, like 101.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string query;
+            if (radioButton1.Checked)          // Student
+            {
+                query = @"SELECT COUNT(*) FROM Student
+                        WHERE StudentId = @Id
+                        AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
+                        AND IsActive = 1";
+            }
+            else if (radioButton2.Checked)     // Tutor
+            {
+                query = @"SELECT COUNT(*) FROM Student
+                        WHERE StudentId = @Id
+                        AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
+                        AND IsActive = 1 AND IsTutor = 1";
+            }
+            else                               // Admin
+            {
+                query = @"SELECT COUNT(*) FROM Admins
+                        WHERE AdminId = @Id
+                        AND Passoword COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
+                        AND IsActive = 1";
+            }
+
+            string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
+
+            try
+            {
+                int count;
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id); 
+                    command.Parameters.AddWithValue("@Password", userPassword);
+
+                    connection.Open();
+                    count = (int)command.ExecuteScalar();
+                }
+
+                if (count == 0)
+                {
+                    MessageBox.Show("Invalid Id, Password or login type.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                
+                Form dashboard;
+                if (radioButton1.Checked) 
+                { 
+                    dashboard = new StudentDashboard(id);
+                }
+                    
+                else if (radioButton2.Checked) 
+                {
+                    dashboard = new TutorDashboard(id);
+                }
+
+                else 
+                {
+                    dashboard = new AdminDashboard(id);
+                }
+                    
+
+                MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Hide();
+                dashboard.Show();
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}
