@@ -119,7 +119,83 @@ namespace Studuo
 
         private void button7_Click(object sender, EventArgs e)
         {
+            DialogResult result = MessageBox.Show(
+            "Are you sure you want to update your profile details?",
+            "Confirm Update",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
 
+            if (result == DialogResult.No)
+            {
+                return;
+            }
+            string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
+
+            // Get values from textboxes
+            string newName = textBox1.Text.Trim();
+            string newUniversityID = textBox5.Text.Trim();
+            string newEmail = textBox3.Text.Trim();
+            string newDepartment = textBox4.Text.Trim();
+            DateTime newDateOfBirth = dateTimePicker1.Value.Date;
+
+            // Validation
+            if (string.IsNullOrWhiteSpace(newName) ||
+                string.IsNullOrWhiteSpace(newUniversityID) ||
+                string.IsNullOrWhiteSpace(newEmail) ||
+                string.IsNullOrWhiteSpace(newDepartment))
+            {
+                MessageBox.Show("All fields must be filled out.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // SQL Update Query
+            string query = @"UPDATE Student
+                 SET Name = @Name,
+                     UId = @UId,
+                     Email = @Email,
+                     Department = @Department,
+                     DOB = @DOB
+                 WHERE StudentId = @StudentId";
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@StudentId", studentId);
+                    command.Parameters.AddWithValue("@Name", newName);
+                    command.Parameters.AddWithValue("@UId", newUniversityID);
+                    command.Parameters.AddWithValue("@Email", newEmail);
+                    command.Parameters.AddWithValue("@Department", newDepartment);
+                    command.Parameters.AddWithValue("@DOB", newDateOfBirth);
+
+                    connection.Open();
+
+                    int rowsAffected = command.ExecuteNonQuery();
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Profile updated successfully!",
+                            "Success",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                            loadProfileData();
+                            LoadStudentName();
+
+
+                    }
+                    else
+                    {
+                        MessageBox.Show("No record was updated.",
+                            "Update Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -129,7 +205,93 @@ namespace Studuo
 
         private void button8_Click(object sender, EventArgs e)
         {
+            string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
 
+            // Get values from textboxes
+            string currentPassword = textBox8.Text.Trim();
+            string newPassword = textBox7.Text.Trim();
+            string confirmPassword = textBox6.Text.Trim();
+
+            // Validation: Empty fields
+            if (string.IsNullOrWhiteSpace(currentPassword) ||
+                string.IsNullOrWhiteSpace(newPassword) ||
+                string.IsNullOrWhiteSpace(confirmPassword))
+            {
+                MessageBox.Show("Please fill out all password fields.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Check if new password and confirm password match
+            if (newPassword != confirmPassword)
+            {
+                MessageBox.Show("New password and confirm password do not match!",
+                    "Password Mismatch",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return;
+            }
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                // Check current password
+                string checkQuery = "SELECT Password FROM Student WHERE StudentID = @StudentID";
+
+                using (SqlCommand command = new SqlCommand(checkQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@StudentID", studentId);
+
+                    object result = command.ExecuteScalar();
+
+                    if (result == null || result == DBNull.Value ||
+                        result.ToString() != currentPassword)
+                    {
+                        MessageBox.Show("Current password is incorrect!",
+                            "Authentication Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+
+                        return;
+                    }
+                }
+
+                // Update password
+                string updateQuery = "UPDATE Student SET Password = @NewPassword WHERE StudentID = @StudentID";
+
+                using (SqlCommand command = new SqlCommand(updateQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@NewPassword", newPassword);
+                    command.Parameters.AddWithValue("@StudentID", studentId);
+
+                    int rowsAffected = command.ExecuteNonQuery();
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Password updated successfully!",
+                            "Success",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+
+                        // Clear password fields
+                        textBox8.Clear();
+                        textBox7.Clear();
+                        textBox6.Clear();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Password update failed!",
+                            "Update Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
 
         private void label17_Click(object sender, EventArgs e)
