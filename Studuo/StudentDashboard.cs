@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -13,8 +14,10 @@ namespace Studuo
     public partial class StudentDashboard : Form
     {
         
-         int studentId;
-       
+        int studentId;
+        string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
+
+
 
         public StudentDashboard()
         {
@@ -25,8 +28,54 @@ namespace Studuo
         {
             InitializeComponent();
             this.studentId = studentId;
-            
+            ShowPanel(overviewpanel);
+
+            LoadStudentName();
+
         }
-        
+
+        private void ShowPanel(Panel selectedPanel)
+        {
+            overviewpanel.Visible = false;
+            myrequestspanel.Visible = false;
+            requestpanel.Visible = false;
+            profilepanel.Visible = false;
+            feedbackpanel.Visible = false;
+
+            selectedPanel.Visible = true;
+            selectedPanel.BringToFront();
+        }
+
+        private void LoadStudentName()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = "SELECT Name FROM Student WHERE StudentID = @id";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@id", studentId);
+
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        label2.Text = "Welcome, " + result.ToString();
+                    }
+                    else
+                    {
+                        label2.Text = "Welcome, Student";
+                    }
+                }
+            }
+        }
+
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ShowPanel(overviewpanel);
+        }
     }
 }
