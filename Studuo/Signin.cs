@@ -125,5 +125,17 @@ namespace Studuo
                 MessageBox.Show("Database error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            LeadingPage lp = new LeadingPage();
+            lp.Show();
+        }
     }
 }
