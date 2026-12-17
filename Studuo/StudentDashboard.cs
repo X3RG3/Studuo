@@ -77,5 +77,19 @@ namespace Studuo
         {
             ShowPanel(overviewpanel);
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ShowPanel(profilepanel);
+
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Signin si = new Signin();
+            si.Show();
+        }
+        //private void load
     }
 }
