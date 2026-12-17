@@ -156,7 +156,6 @@
             this.textBox5.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.textBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBox5.Location = new System.Drawing.Point(88, 583);
-            this.textBox5.Multiline = true;
             this.textBox5.Name = "textBox5";
             this.textBox5.Size = new System.Drawing.Size(332, 35);
             this.textBox5.TabIndex = 14;

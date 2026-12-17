@@ -16,6 +16,7 @@ namespace Studuo
         public Signin()
         {
             InitializeComponent();
+            radioButton3.CheckedChanged += radioButton3_CheckedChanged;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -136,6 +137,17 @@ namespace Studuo
             this.Hide();
             LeadingPage lp = new LeadingPage();
             lp.Show();
+        }
+
+        private void radioButton3_CheckedChanged(object sender, EventArgs e)
+        {
+            button2.Visible = !radioButton3.Checked;
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            if (checkBox1.Checked) { textBox2.UseSystemPasswordChar = false; }
+            else { textBox2.UseSystemPasswordChar = true; }
         }
     }
 }

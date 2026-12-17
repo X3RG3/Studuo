@@ -12,16 +12,21 @@ namespace Studuo
 {
     public partial class StudentDashboard : Form
     {
+        
+         int studentId;
+       
+
         public StudentDashboard()
         {
-            InitializeComponent();
+            InitializeComponent(); 
             
         }
-        int studentId;
         public StudentDashboard(int studentId)
         {
             InitializeComponent();
             this.studentId = studentId;
+            
         }
+        
     }
 }

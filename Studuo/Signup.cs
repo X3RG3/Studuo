@@ -140,7 +140,8 @@ namespace Studuo
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-           
+            if (checkBox1.Checked) { textBox5.UseSystemPasswordChar = false; }
+            else { textBox5.UseSystemPasswordChar = true; }
         }
     }
 }
