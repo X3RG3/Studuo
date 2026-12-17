@@ -81,7 +81,33 @@ namespace Studuo
         private void button2_Click(object sender, EventArgs e)
         {
             ShowPanel(profilepanel);
+            loadProfileData();
 
+
+        }
+        private void loadProfileData()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string query = "SELECT Name, Email, StudentId,UId, DOB, Department FROM Student WHERE StudentID = @id";
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@id", studentId);
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            textBox1.Text = reader["Name"].ToString();
+                            textBox2.Text = reader["StudentID"].ToString();
+                            textBox3.Text = reader["Email"].ToString();
+                            textBox4.Text = reader["Department"].ToString();
+                            textBox5.Text = reader["UID"].ToString();
+                            dateTimePicker1.Value = Convert.ToDateTime(reader["DOB"]);
+                        }
+                    }
+                }
+            }
         }
 
         private void button6_Click(object sender, EventArgs e)
@@ -89,6 +115,26 @@ namespace Studuo
             this.Hide();
             Signin si = new Signin();
             si.Show();
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ShowPanel(requestpanel);
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label17_Click(object sender, EventArgs e)
+        {
+
         }
         //private void load
     }
