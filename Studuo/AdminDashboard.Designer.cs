@@ -55,6 +55,8 @@
             this.label2 = new System.Windows.Forms.Label();
             this.addmoderatorpanel = new System.Windows.Forms.Panel();
             this.managerequestpanel = new System.Windows.Forms.Panel();
+            this.dataGridView3 = new System.Windows.Forms.DataGridView();
+            this.label7 = new System.Windows.Forms.Label();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.managetutorspanel.SuspendLayout();
@@ -62,6 +64,7 @@
             this.managestudentspanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.overviewpanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -199,6 +202,8 @@
             // 
             // managetutorspanel
             // 
+            this.managetutorspanel.Controls.Add(this.label7);
+            this.managetutorspanel.Controls.Add(this.dataGridView3);
             this.managetutorspanel.Controls.Add(this.button9);
             this.managetutorspanel.Controls.Add(this.button10);
             this.managetutorspanel.Controls.Add(this.textBox2);
@@ -376,6 +381,26 @@
             this.managerequestpanel.Size = new System.Drawing.Size(1080, 811);
             this.managerequestpanel.TabIndex = 3;
             // 
+            // dataGridView3
+            // 
+            this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView3.Location = new System.Drawing.Point(64, 516);
+            this.dataGridView3.Name = "dataGridView3";
+            this.dataGridView3.ReadOnly = true;
+            this.dataGridView3.RowHeadersWidth = 51;
+            this.dataGridView3.Size = new System.Drawing.Size(975, 251);
+            this.dataGridView3.TabIndex = 12;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(135, 445);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(138, 24);
+            this.label7.TabIndex = 13;
+            this.label7.Text = "Tutor Requests";
+            // 
             // AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -398,6 +423,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -431,5 +457,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.DataGridView dataGridView3;
     }
 }

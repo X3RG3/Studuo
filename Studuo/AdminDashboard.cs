@@ -282,6 +282,7 @@ namespace Studuo
                     DataTable dataTable = new DataTable();
                     dataTable.Load(reader);
 
+
                     dataGridView2.DataSource = dataTable;
                 }
             }
