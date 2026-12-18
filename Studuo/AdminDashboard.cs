@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -12,21 +13,50 @@ namespace Studuo
 {
     public partial class AdminDashboard : Form
     {
+
+        int adminId;
+        string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
         public AdminDashboard()
         {
             InitializeComponent();
         }
-        int adminId;
+        
         public AdminDashboard(int adminId)
         {
             InitializeComponent();
             this.adminId = adminId;
+            LoadAdminName();
         }
 
 
         private void AdminDashboard_Load(object sender, EventArgs e)
         {
 
+        }
+        private void LoadAdminName()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = "SELECT AdminName FROM Admins WHERE AdminId = @id";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@id", adminId);
+
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        label2.Text = "Welcome, " + result.ToString();
+                    }
+                    else
+                    {
+                        label2.Text = "Welcome, Admin";
+                    }
+                }
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)

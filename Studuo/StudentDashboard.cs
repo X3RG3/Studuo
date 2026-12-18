@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -468,6 +469,189 @@ namespace Studuo
         private void button5_Click(object sender, EventArgs e)
         {
             ShowPanel(becometutorpanel);
+        }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            string connectionString = "data source=X3RGE\\SQLEXPRESS;database=PP;integrated security=SSPI";
+
+            // Get values from form
+            string cgpaText = textBox12.Text.Trim();
+            string nid = textBox13.Text.Trim();
+
+            // Validation
+            if (string.IsNullOrWhiteSpace(cgpaText) ||
+                string.IsNullOrWhiteSpace(nid))
+            {
+                MessageBox.Show(
+                    "Please fill out all required fields.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            // CGPA Validation
+            decimal cgpa;
+
+            if (!decimal.TryParse(cgpaText, NumberStyles.Float,
+                CultureInfo.CurrentCulture, out cgpa) ||
+                cgpa < 0 || cgpa > 4)
+            {
+                MessageBox.Show(
+                    "Please enter a valid CGPA between 0.00 and 4.00.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            // Round CGPA to 2 decimal places
+            cgpa = Math.Round(cgpa, 2);
+
+            // NID Validation
+            if (nid.Length > 50)
+            {
+                MessageBox.Show(
+                    "NID cannot exceed 50 characters.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            // Terms and Conditions Validation
+            if (!radioButton1.Checked)
+            {
+                MessageBox.Show(
+                    "You must agree to the Terms and Conditions to apply.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            // Confirmation Dialog
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to apply for Tutor?",
+                "Confirm Application",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.No)
+            {
+                return;
+            }
+
+            // SQL Query
+            string query = @"
+                        SET XACT_ABORT ON;
+                        BEGIN TRANSACTION;
+
+                        DECLARE @TutorId INT;
+
+                        IF NOT EXISTS
+                        (
+                            SELECT 1
+                            FROM Student
+                            WHERE StudentId = @StudentId
+                        )
+                        BEGIN
+                            THROW 50001, 'Student record not found.', 1;
+                        END;
+
+                        IF EXISTS
+                        (
+                            SELECT 1
+                            FROM Tutors
+                            WHERE StudentId = @StudentId
+                        )
+                        BEGIN
+                            THROW 50002, 'You have already submitted a tutor application.', 1;
+                        END;
+
+                        SELECT @TutorId = ISNULL(MAX(TutorId), 2999) + 1
+                        FROM Tutors WITH (UPDLOCK, HOLDLOCK);
+
+                        INSERT INTO Tutors
+                        (
+                            TutorId,
+                            Cgpa,
+                            Nid,
+                            IsActive,
+                            StudentId
+                        )
+                        VALUES
+                        (
+                            @TutorId,
+                            @Cgpa,
+                            @Nid,
+                            0,
+                            @StudentId
+                        );
+
+                        COMMIT TRANSACTION;
+
+                        SELECT @TutorId;
+                    ";
+
+            try
+            {
+                int tutorId;
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Parameters
+                        command.Parameters.AddWithValue("@StudentId", studentId);
+                        command.Parameters.AddWithValue("@Cgpa", cgpa);
+                        command.Parameters.AddWithValue("@Nid", nid);
+
+                        connection.Open();
+
+                        tutorId = Convert.ToInt32(command.ExecuteScalar());
+                    }
+                }
+
+                // Success Message
+                if (tutorId >= 3000)
+                {
+                    MessageBox.Show(
+                        "Your tutor application has been submitted successfully!\n\n" +
+                        "Your Tutor ID is: " + tutorId +
+                        "\n\nYour application is currently pending approval.",
+                        "Application Submitted",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    // Clear form fields
+                    textBox12.Clear();
+                    textBox13.Clear();
+
+                    radioButton1.Checked = false;
+                    radioButton2.Checked = false;
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(
+                    "Database error: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
     }
 }

@@ -36,7 +36,16 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.contentHostpanel = new System.Windows.Forms.Panel();
+            this.overviewpanel = new System.Windows.Forms.Panel();
+            this.managestudentspanel = new System.Windows.Forms.Panel();
+            this.managetutorspanel = new System.Windows.Forms.Panel();
+            this.managerequestpanel = new System.Windows.Forms.Panel();
+            this.addmoderatorpanel = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
             this.sidepanel.SuspendLayout();
+            this.contentHostpanel.SuspendLayout();
+            this.overviewpanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -157,11 +166,76 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Studuo";
             // 
+            // contentHostpanel
+            // 
+            this.contentHostpanel.Controls.Add(this.overviewpanel);
+            this.contentHostpanel.Controls.Add(this.addmoderatorpanel);
+            this.contentHostpanel.Controls.Add(this.managerequestpanel);
+            this.contentHostpanel.Controls.Add(this.managetutorspanel);
+            this.contentHostpanel.Controls.Add(this.managestudentspanel);
+            this.contentHostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.contentHostpanel.Location = new System.Drawing.Point(204, 0);
+            this.contentHostpanel.Name = "contentHostpanel";
+            this.contentHostpanel.Size = new System.Drawing.Size(1080, 811);
+            this.contentHostpanel.TabIndex = 2;
+            // 
+            // overviewpanel
+            // 
+            this.overviewpanel.Controls.Add(this.label2);
+            this.overviewpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.overviewpanel.Location = new System.Drawing.Point(0, 0);
+            this.overviewpanel.Name = "overviewpanel";
+            this.overviewpanel.Size = new System.Drawing.Size(1080, 811);
+            this.overviewpanel.TabIndex = 0;
+            // 
+            // managestudentspanel
+            // 
+            this.managestudentspanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.managestudentspanel.Location = new System.Drawing.Point(0, 0);
+            this.managestudentspanel.Name = "managestudentspanel";
+            this.managestudentspanel.Size = new System.Drawing.Size(1080, 811);
+            this.managestudentspanel.TabIndex = 1;
+            // 
+            // managetutorspanel
+            // 
+            this.managetutorspanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.managetutorspanel.Location = new System.Drawing.Point(0, 0);
+            this.managetutorspanel.Name = "managetutorspanel";
+            this.managetutorspanel.Size = new System.Drawing.Size(1080, 811);
+            this.managetutorspanel.TabIndex = 2;
+            // 
+            // managerequestpanel
+            // 
+            this.managerequestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.managerequestpanel.Location = new System.Drawing.Point(0, 0);
+            this.managerequestpanel.Name = "managerequestpanel";
+            this.managerequestpanel.Size = new System.Drawing.Size(1080, 811);
+            this.managerequestpanel.TabIndex = 3;
+            // 
+            // addmoderatorpanel
+            // 
+            this.addmoderatorpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.addmoderatorpanel.Location = new System.Drawing.Point(0, 0);
+            this.addmoderatorpanel.Name = "addmoderatorpanel";
+            this.addmoderatorpanel.Size = new System.Drawing.Size(1080, 811);
+            this.addmoderatorpanel.TabIndex = 4;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Lucida Bright", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(35, 24);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(69, 23);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "label2";
+            // 
             // AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1284, 811);
+            this.Controls.Add(this.contentHostpanel);
             this.Controls.Add(this.sidepanel);
             this.Name = "AdminDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -169,6 +243,9 @@
             this.Load += new System.EventHandler(this.AdminDashboard_Load);
             this.sidepanel.ResumeLayout(false);
             this.sidepanel.PerformLayout();
+            this.contentHostpanel.ResumeLayout(false);
+            this.overviewpanel.ResumeLayout(false);
+            this.overviewpanel.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -183,5 +260,12 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel contentHostpanel;
+        private System.Windows.Forms.Panel overviewpanel;
+        private System.Windows.Forms.Panel managetutorspanel;
+        private System.Windows.Forms.Panel managestudentspanel;
+        private System.Windows.Forms.Panel managerequestpanel;
+        private System.Windows.Forms.Panel addmoderatorpanel;
+        private System.Windows.Forms.Label label2;
     }
 }
