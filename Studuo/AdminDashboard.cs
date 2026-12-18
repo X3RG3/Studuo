@@ -92,8 +92,6 @@ namespace Studuo
                         Email,
                         Gender,
                         DOB,
-                        IsTutor,
-                        IsActive,
                         PendingReq,
                         Done
                      FROM Student";
@@ -119,56 +117,55 @@ namespace Studuo
             string searchValue = textBox1.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(searchValue))
-
             {
-
-                MessageBox.Show("Please enter a search term.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
+                MessageBox.Show("Please enter a search term.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
-
             }
-            string query =
-                @"SELECT 
-                        StudentId,
-                        UId,
-                        Name,
-                        Email,
-                        Gender,
-                        DOB,
-                        IsTutor,
-                        IsActive,
-                        PendingReq,
-                        Done
-                     FROM Student";
+
+            string query = @"SELECT 
+                    StudentId,
+                    UId,
+                    Name,
+                    Email,
+                    Gender,
+                    DOB,
+                    IsTutor,
+                    PendingReq,
+                    Done
+                 FROM Student
+                 WHERE CAST(StudentId AS NVARCHAR(50)) LIKE @searchTerm
+                    OR UId LIKE @searchTerm
+                    OR Name LIKE @searchTerm
+                    OR Email LIKE @searchTerm";
+
             using (SqlConnection connection = new SqlConnection(connectionString))
-
             {
-
                 using (SqlCommand command = new SqlCommand(query, connection))
-
                 {
-
                     command.Parameters.AddWithValue("@searchTerm", "%" + searchValue + "%");
+
                     connection.Open();
 
                     SqlDataReader reader = command.ExecuteReader();
 
                     DataTable dataTable = new DataTable();
-
                     dataTable.Load(reader);
 
                     dataGridView1.DataSource = dataTable;
 
                     if (dataTable.Rows.Count == 0)
-
                     {
-
-                        MessageBox.Show("No matching rows found.", "Search Result", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                        MessageBox.Show("No matching rows found.", "Search Result",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-
             }
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
