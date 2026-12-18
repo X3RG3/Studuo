@@ -48,6 +48,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.button7 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.overviewpanel.SuspendLayout();
@@ -198,6 +199,7 @@
             // 
             // managestudentspanel
             // 
+            this.managestudentspanel.Controls.Add(this.button8);
             this.managestudentspanel.Controls.Add(this.button7);
             this.managestudentspanel.Controls.Add(this.textBox1);
             this.managestudentspanel.Controls.Add(this.label4);
@@ -246,16 +248,16 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(39, 91);
+            this.dataGridView1.Location = new System.Drawing.Point(87, 157);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(515, 640);
+            this.dataGridView1.Size = new System.Drawing.Size(856, 478);
             this.dataGridView1.TabIndex = 0;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(732, 63);
+            this.label3.Location = new System.Drawing.Point(281, 25);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(148, 24);
             this.label3.TabIndex = 1;
@@ -265,7 +267,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(599, 126);
+            this.label4.Location = new System.Drawing.Point(147, 87);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(37, 24);
             this.label4.TabIndex = 2;
@@ -274,7 +276,7 @@
             // textBox1
             // 
             this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.Location = new System.Drawing.Point(603, 173);
+            this.textBox1.Location = new System.Drawing.Point(190, 79);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(315, 41);
@@ -282,12 +284,21 @@
             // 
             // button7
             // 
-            this.button7.Location = new System.Drawing.Point(603, 250);
+            this.button7.Location = new System.Drawing.Point(537, 79);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(133, 37);
             this.button7.TabIndex = 4;
             this.button7.Text = "Search";
             this.button7.UseVisualStyleBackColor = true;
+            // 
+            // button8
+            // 
+            this.button8.Location = new System.Drawing.Point(718, 79);
+            this.button8.Name = "button8";
+            this.button8.Size = new System.Drawing.Size(133, 37);
+            this.button8.TabIndex = 5;
+            this.button8.Text = "Search";
+            this.button8.UseVisualStyleBackColor = true;
             // 
             // AdminDashboard
             // 
@@ -334,5 +345,6 @@
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button button7;
+        private System.Windows.Forms.Button button8;
     }
 }

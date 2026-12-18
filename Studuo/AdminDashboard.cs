@@ -80,7 +80,38 @@ namespace Studuo
         private void button2_Click(object sender, EventArgs e)
         {
             ShowPanel(managestudentspanel);
+            FillDataGridView();
 
+        }
+        private void FillDataGridView()
+        {
+            string query = @"SELECT 
+                        StudentId,
+                        UId,
+                        Name,
+                        Email,
+                        Gender,
+                        DOB,
+                        IsTutor,
+                        IsActive,
+                        PendingReq,
+                        Done
+                     FROM Student";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    con.Open();
+
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    DataTable dataTable = new DataTable();
+                    dataTable.Load(reader);
+
+                    dataGridView1.DataSource = dataTable;
+                }
+            }
         }
     }
 }
