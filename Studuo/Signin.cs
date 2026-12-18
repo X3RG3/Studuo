@@ -59,21 +59,21 @@ namespace Studuo
                 query = @"SELECT COUNT(*) FROM Student
                         WHERE StudentId = @Id
                         AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
-                        AND IsActive = 1";
+                        ";
             }
             else if (radioButton2.Checked)     // Tutor
             {
                 query = @"SELECT COUNT(*) FROM Student
                         WHERE StudentId = @Id
                         AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
-                        AND IsActive = 1 AND IsTutor = 1";
+                         AND IsTutor = 1";
             }
             else                               // Admin
             {
                 query = @"SELECT COUNT(*) FROM Admins
                         WHERE AdminId = @Id
                         AND Passoword COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
-                        AND IsActive = 1";
+                        ";
             }
 
             string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
