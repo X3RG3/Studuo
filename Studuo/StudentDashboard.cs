@@ -40,7 +40,7 @@ namespace Studuo
             myrequestspanel.Visible = false;
             requestpanel.Visible = false;
             profilepanel.Visible = false;
-            feedbackpanel.Visible = false;
+            becometutorpanel.Visible = false;
 
             selectedPanel.Visible = true;
             selectedPanel.BringToFront();

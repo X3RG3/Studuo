@@ -70,7 +70,7 @@
             this.overviewpanel = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.feedbackpanel = new System.Windows.Forms.Panel();
+            this.becometutorpanel = new System.Windows.Forms.Panel();
             this.myrequestspanel = new System.Windows.Forms.Panel();
             this.sidepanel = new System.Windows.Forms.Panel();
             this.button6 = new System.Windows.Forms.Button();
@@ -102,10 +102,10 @@
             // contentpanel
             // 
             this.contentpanel.BackColor = System.Drawing.Color.White;
+            this.contentpanel.Controls.Add(this.becometutorpanel);
             this.contentpanel.Controls.Add(this.requestpanel);
             this.contentpanel.Controls.Add(this.profilepanel);
             this.contentpanel.Controls.Add(this.overviewpanel);
-            this.contentpanel.Controls.Add(this.feedbackpanel);
             this.contentpanel.Controls.Add(this.myrequestspanel);
             this.contentpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentpanel.Location = new System.Drawing.Point(204, 0);
@@ -561,13 +561,13 @@
             this.label2.TabIndex = 0;
             this.label2.Text = "label2";
             // 
-            // feedbackpanel
+            // becometutorpanel
             // 
-            this.feedbackpanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.feedbackpanel.Location = new System.Drawing.Point(0, 0);
-            this.feedbackpanel.Name = "feedbackpanel";
-            this.feedbackpanel.Size = new System.Drawing.Size(1080, 811);
-            this.feedbackpanel.TabIndex = 3;
+            this.becometutorpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.becometutorpanel.Location = new System.Drawing.Point(0, 0);
+            this.becometutorpanel.Name = "becometutorpanel";
+            this.becometutorpanel.Size = new System.Drawing.Size(1080, 811);
+            this.becometutorpanel.TabIndex = 3;
             // 
             // myrequestspanel
             // 
@@ -621,7 +621,7 @@
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(186, 41);
             this.button5.TabIndex = 5;
-            this.button5.Text = "Feedback";
+            this.button5.Text = "Become Tutor";
             this.button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button5.UseVisualStyleBackColor = true;
             // 
@@ -739,7 +739,7 @@
         private System.Windows.Forms.Panel requestpanel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel myrequestspanel;
-        private System.Windows.Forms.Panel feedbackpanel;
+        private System.Windows.Forms.Panel becometutorpanel;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label4;
