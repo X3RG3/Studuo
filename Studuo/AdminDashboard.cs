@@ -164,38 +164,6 @@ namespace Studuo
             }
             
         }
-        private void FillTutorDataGridView()
-        {
-            string query = @"SELECT 
-                        t.TutorId,
-                        t.StudentId,
-                        s.UId,
-                        s.Name,
-                        s.Email,
-                        s.Gender,
-                        s.DOB,
-                        t.Cgpa,
-                        t.Nid,
-                        t.IsActive
-                     FROM Tutor t
-                     INNER JOIN Student s ON t.StudentId = s.StudentId";
-            using (SqlConnection con = new SqlConnection(connectionString))
-            {
-                using (SqlCommand command = new SqlCommand(query, con))
-                {
-                    con.Open();
-
-                    SqlDataReader reader = command.ExecuteReader();
-
-                    DataTable dataTable = new DataTable();
-                    dataTable.Load(reader);
-
-                    dataGridView1.DataSource = dataTable;
-                    dataGridView1.ReadOnly = true; // edit off
-                }
-            }
-        }
-
 
 
         private void button8_Click(object sender, EventArgs e)
@@ -284,14 +252,45 @@ namespace Studuo
                 }
             }
         }
-       
-            
-        
+
+
+        private void FillTutorDataGridView()
+        {
+            string query = @"SELECT 
+                    T.TutorId,
+                    T.StudentId,
+                    S.UId,
+                    S.Name,
+                    S.Email,
+                    S.Gender,
+                    S.DOB,
+                    T.Cgpa,
+                    T.Nid,
+                    T.IsActive
+                 FROM Tutors T
+                 INNER JOIN Student S
+                 ON T.StudentId = S.StudentId
+                 WHERE T.IsActive = 1";
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    con.Open();
+
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    DataTable dataTable = new DataTable();
+                    dataTable.Load(reader);
+
+                    dataGridView2.DataSource = dataTable;
+                }
+            }
+        }
 
         private void button3_Click(object sender, EventArgs e)
         {
             ShowPanel(managetutorspanel);
-            FillDataGridView();
+            FillTutorDataGridView();
 
         }
     }
