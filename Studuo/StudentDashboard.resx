@@ -117,4 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="richTextBox1.Text" xml:space="preserve">
+    <value>1.You must provide accurate and authentic personal and academic information during registration. 
+2.You must maintain respectful and professional communication with all users of the platform.
+3.You must not share your account credentials or misuse another user's personal information.
+4.You must use the platform only for academic purposes and must not engage in fraudulent or misleading activities.
+5.You must respect agreed tutoring schedules, academic responsibilities, and commitments made through the platform.
+</value>
+  </data>
 </root>
