@@ -287,11 +287,50 @@ namespace Studuo
                 }
             }
         }
+        private void FillTutorDataGridView2()
+        {
+            string query = @"SELECT 
+                    T.TutorId,
+                    T.StudentId,
+                    S.UId,
+                    S.Name,
+                    S.Email,
+                    S.Gender,
+                    S.DOB,
+                    T.Cgpa,
+                    T.Nid,
+                    T.IsActive
+                 FROM Tutors T
+                 INNER JOIN Student S
+                 ON T.StudentId = S.StudentId
+                 WHERE T.IsActive = ";
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    con.Open();
 
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    DataTable dataTable = new DataTable();
+                    dataTable.Load(reader);
+
+
+                    dataGridView3.DataSource = dataTable;
+                }
+            }
+        }
         private void button3_Click(object sender, EventArgs e)
         {
             ShowPanel(managetutorspanel);
             FillTutorDataGridView();
+            FillTutorDataGridView2();
+
+
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
 
         }
     }
