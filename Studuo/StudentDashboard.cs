@@ -298,6 +298,167 @@ namespace Studuo
         {
 
         }
-        //private void load
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            string connectionString = "data source=X3RGE\\SQLEXPRESS;database=PP;integrated security=SSPI";
+
+            // Get values from form
+            string subject = textBox9.Text.Trim();
+            string topic = textBox10.Text.Trim();
+            string description = textBox11.Text.Trim();
+
+            DateTime preferredDate = dateTimePicker2.Value.Date;
+            TimeSpan preferredTime = dateTimePicker3.Value.TimeOfDay;
+
+            // Validation
+            if (string.IsNullOrWhiteSpace(subject) ||
+                string.IsNullOrWhiteSpace(topic) ||
+                string.IsNullOrWhiteSpace(description))
+            {
+                MessageBox.Show(
+                    "Please fill out all required fields.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+           
+
+            // Date Validation
+            if (preferredDate < DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Please select today or a future date.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            if(preferredTime < DateTime.Now.TimeOfDay && preferredDate == DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Please select a future time.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            // Confirmation Dialog
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to submit this request?",
+                "Confirm Request",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.No)
+            {
+                return;
+            }
+
+            
+            string query = @"
+                            SET XACT_ABORT ON;
+                            BEGIN TRANSACTION;
+
+                            DECLARE @RequestId INT;
+
+                            SELECT @RequestId = ISNULL(MAX(RequestId), 1999) + 1
+                            FROM dbo.Request WITH (UPDLOCK, HOLDLOCK);
+
+                            INSERT INTO dbo.Request
+                            (
+                                RequestId,
+                                StudentId,
+                                ATutorId,
+                                Subject,
+                                Topic,
+                                PreferedDate,
+                                PreferedTime,
+                                Status,
+                                PDesciption
+                            )
+                            VALUES
+                            (
+                                @RequestId,
+                                @StudentId,
+                                @ATutorId,
+                                @Subject,
+                                @Topic,
+                                @PreferedDate,
+                                @PreferedTime,
+                                @Status,
+                                @PDescription
+                            );
+
+                            COMMIT TRANSACTION;
+
+                            SELECT @RequestId;
+                        ";
+
+            try
+            {
+                int requestId;
+
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Parameters
+                        command.Parameters.AddWithValue("@StudentId", studentId);
+                        command.Parameters.AddWithValue("@ATutorId", DBNull.Value);
+                        command.Parameters.AddWithValue("@Subject", subject);
+                        command.Parameters.AddWithValue("@Topic", topic);
+                        command.Parameters.AddWithValue("@PreferedDate", preferredDate);
+                        command.Parameters.AddWithValue("@PreferedTime", preferredTime);
+                        command.Parameters.AddWithValue("@Status", "Pending");
+                        command.Parameters.AddWithValue("@PDescription", description);
+
+                        connection.Open();
+
+                        requestId = Convert.ToInt32(command.ExecuteScalar());
+                    }
+                }
+
+                // Success
+                if (requestId >= 2000)
+                {
+                    MessageBox.Show(
+                        "Your request has been submitted successfully!\n\n" +
+                        "Your Request ID is: " + requestId,
+                        "Request Submitted",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+                    );
+
+                    // Clear form fields
+                    textBox9.Clear();
+                    textBox10.Clear();
+                    textBox11.Clear();
+
+                    dateTimePicker1.Value = DateTime.Today;
+                    dateTimePicker2.Value = DateTime.Now;
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(
+                    "Database error: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+        
     }
 }
