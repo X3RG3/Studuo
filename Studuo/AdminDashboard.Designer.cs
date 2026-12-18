@@ -49,11 +49,19 @@
             this.addmoderatorpanel = new System.Windows.Forms.Panel();
             this.managerequestpanel = new System.Windows.Forms.Panel();
             this.managetutorspanel = new System.Windows.Forms.Panel();
+            this.button9 = new System.Windows.Forms.Button();
+            this.button10 = new System.Windows.Forms.Button();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.managestudentspanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.overviewpanel.SuspendLayout();
+            this.managetutorspanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -136,6 +144,7 @@
             this.button3.Text = "Manage Tutors";
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // button2
             // 
@@ -185,8 +194,8 @@
             // 
             // contentHostpanel
             // 
-            this.contentHostpanel.Controls.Add(this.managestudentspanel);
             this.contentHostpanel.Controls.Add(this.managetutorspanel);
+            this.contentHostpanel.Controls.Add(this.managestudentspanel);
             this.contentHostpanel.Controls.Add(this.overviewpanel);
             this.contentHostpanel.Controls.Add(this.addmoderatorpanel);
             this.contentHostpanel.Controls.Add(this.managerequestpanel);
@@ -318,12 +327,81 @@
             // 
             // managetutorspanel
             // 
+            this.managetutorspanel.Controls.Add(this.button9);
+            this.managetutorspanel.Controls.Add(this.button10);
+            this.managetutorspanel.Controls.Add(this.textBox2);
+            this.managetutorspanel.Controls.Add(this.label5);
+            this.managetutorspanel.Controls.Add(this.label6);
+            this.managetutorspanel.Controls.Add(this.dataGridView2);
             this.managetutorspanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managetutorspanel.Location = new System.Drawing.Point(0, 0);
             this.managetutorspanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.managetutorspanel.Name = "managetutorspanel";
             this.managetutorspanel.Size = new System.Drawing.Size(1440, 998);
             this.managetutorspanel.TabIndex = 2;
+            // 
+            // button9
+            // 
+            this.button9.Location = new System.Drawing.Point(735, 90);
+            this.button9.Margin = new System.Windows.Forms.Padding(4);
+            this.button9.Name = "button9";
+            this.button9.Size = new System.Drawing.Size(177, 46);
+            this.button9.TabIndex = 11;
+            this.button9.Text = "Search";
+            this.button9.UseVisualStyleBackColor = true;
+            // 
+            // button10
+            // 
+            this.button10.Location = new System.Drawing.Point(944, 90);
+            this.button10.Margin = new System.Windows.Forms.Padding(4);
+            this.button10.Name = "button10";
+            this.button10.Size = new System.Drawing.Size(177, 46);
+            this.button10.TabIndex = 10;
+            this.button10.Text = "Delete";
+            this.button10.UseVisualStyleBackColor = true;
+            // 
+            // textBox2
+            // 
+            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox2.Location = new System.Drawing.Point(223, 88);
+            this.textBox2.Margin = new System.Windows.Forms.Padding(4);
+            this.textBox2.Multiline = true;
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(419, 50);
+            this.textBox2.TabIndex = 9;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(166, 98);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(48, 29);
+            this.label5.TabIndex = 8;
+            this.label5.Text = "ID :";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(345, 22);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(164, 29);
+            this.label6.TabIndex = 7;
+            this.label6.Text = "Search Tutors";
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Location = new System.Drawing.Point(86, 184);
+            this.dataGridView2.Margin = new System.Windows.Forms.Padding(4);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.ReadOnly = true;
+            this.dataGridView2.RowHeadersWidth = 51;
+            this.dataGridView2.Size = new System.Drawing.Size(1141, 588);
+            this.dataGridView2.TabIndex = 6;
             // 
             // AdminDashboard
             // 
@@ -345,6 +423,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
+            this.managetutorspanel.ResumeLayout(false);
+            this.managetutorspanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -372,5 +453,11 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button button7;
         private System.Windows.Forms.Button button8;
+        private System.Windows.Forms.Button button9;
+        private System.Windows.Forms.Button button10;
+        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.DataGridView dataGridView2;
     }
 }
