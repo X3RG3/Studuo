@@ -165,7 +165,91 @@ namespace Studuo
 
         private void button8_Click(object sender, EventArgs e)
         {
+            
+        
+            string idText = textBox1.Text.Trim();
 
+            if (!int.TryParse(idText, out int studentId))
+            {
+                MessageBox.Show("Please enter a valid Student ID.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this student's profile?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                   
+                    bool isTutor = false;
+                    string checkQuery = "SELECT IsTutor FROM Student WHERE StudentId = @Id";
+
+                    using (SqlCommand checkCmd = new SqlCommand(checkQuery, connection, transaction))
+                    {
+                        checkCmd.Parameters.AddWithValue("@Id", studentId);
+                        object value = checkCmd.ExecuteScalar();
+
+                        if (value == null)
+                        {
+                            transaction.Rollback();
+                            MessageBox.Show("No student was found with this ID.", "Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+
+                        isTutor = value != DBNull.Value && Convert.ToBoolean(value);
+                    }
+
+                    if (isTutor)
+                    {
+                        string deleteTutor = "DELETE FROM Tutor WHERE StudentId = @Id";
+                        using (SqlCommand cmd = new SqlCommand(deleteTutor, connection, transaction))
+                        {
+                            cmd.Parameters.AddWithValue("@Id", studentId);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+
+                  
+                    string deleteStudent = "DELETE FROM Student WHERE StudentId = @Id";
+                    int rowsAffected;
+                    using (SqlCommand cmd = new SqlCommand(deleteStudent, connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", studentId);
+                        rowsAffected = cmd.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Profile deleted successfully!", "Success",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        textBox1.Clear();
+                        FillDataGridView();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    MessageBox.Show("Delete failed: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
+
     }
-}
+    }
+
