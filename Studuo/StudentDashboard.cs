@@ -464,5 +464,10 @@ namespace Studuo
         {
 
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            ShowPanel(becometutorpanel);
+        }
     }
 }
