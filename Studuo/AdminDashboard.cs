@@ -26,12 +26,25 @@ namespace Studuo
             InitializeComponent();
             this.adminId = adminId;
             LoadAdminName();
+            ShowPanel(overviewpanel);
         }
 
 
         private void AdminDashboard_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void ShowPanel(Panel selectedPanel)
+        {
+            overviewpanel.Visible = false;
+            managestudentspanel.Visible = false;
+            managerequestpanel.Visible = false;
+            addmoderatorpanel.Visible = false;
+            managetutorspanel.Visible = false;
+
+            selectedPanel.Visible = true;
+            selectedPanel.BringToFront();
         }
         private void LoadAdminName()
         {
@@ -61,6 +74,12 @@ namespace Studuo
 
         private void button1_Click(object sender, EventArgs e)
         {
+            ShowPanel(overviewpanel);
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ShowPanel(managestudentspanel);
 
         }
     }

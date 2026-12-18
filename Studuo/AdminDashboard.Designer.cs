@@ -43,9 +43,16 @@
             this.managerequestpanel = new System.Windows.Forms.Panel();
             this.addmoderatorpanel = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.label3 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.button7 = new System.Windows.Forms.Button();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.overviewpanel.SuspendLayout();
+            this.managestudentspanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -138,6 +145,7 @@
             this.button2.Text = "Manage Students";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 
@@ -168,11 +176,11 @@
             // 
             // contentHostpanel
             // 
+            this.contentHostpanel.Controls.Add(this.managestudentspanel);
             this.contentHostpanel.Controls.Add(this.overviewpanel);
             this.contentHostpanel.Controls.Add(this.addmoderatorpanel);
             this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Controls.Add(this.managetutorspanel);
-            this.contentHostpanel.Controls.Add(this.managestudentspanel);
             this.contentHostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentHostpanel.Location = new System.Drawing.Point(204, 0);
             this.contentHostpanel.Name = "contentHostpanel";
@@ -190,6 +198,11 @@
             // 
             // managestudentspanel
             // 
+            this.managestudentspanel.Controls.Add(this.button7);
+            this.managestudentspanel.Controls.Add(this.textBox1);
+            this.managestudentspanel.Controls.Add(this.label4);
+            this.managestudentspanel.Controls.Add(this.label3);
+            this.managestudentspanel.Controls.Add(this.dataGridView1);
             this.managestudentspanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managestudentspanel.Location = new System.Drawing.Point(0, 0);
             this.managestudentspanel.Name = "managestudentspanel";
@@ -230,6 +243,52 @@
             this.label2.TabIndex = 0;
             this.label2.Text = "label2";
             // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(39, 91);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(515, 640);
+            this.dataGridView1.TabIndex = 0;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(732, 63);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(148, 24);
+            this.label3.TabIndex = 1;
+            this.label3.Text = "Search Students";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(599, 126);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(37, 24);
+            this.label4.TabIndex = 2;
+            this.label4.Text = "ID :";
+            // 
+            // textBox1
+            // 
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox1.Location = new System.Drawing.Point(603, 173);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(315, 41);
+            this.textBox1.TabIndex = 3;
+            // 
+            // button7
+            // 
+            this.button7.Location = new System.Drawing.Point(603, 250);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(133, 37);
+            this.button7.TabIndex = 4;
+            this.button7.Text = "Search";
+            this.button7.UseVisualStyleBackColor = true;
+            // 
             // AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -246,6 +305,9 @@
             this.contentHostpanel.ResumeLayout(false);
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
+            this.managestudentspanel.ResumeLayout(false);
+            this.managestudentspanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -267,5 +329,10 @@
         private System.Windows.Forms.Panel managerequestpanel;
         private System.Windows.Forms.Panel addmoderatorpanel;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Button button7;
     }
 }
