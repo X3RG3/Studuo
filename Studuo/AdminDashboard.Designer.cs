@@ -57,6 +57,9 @@
             this.label2 = new System.Windows.Forms.Label();
             this.addmoderatorpanel = new System.Windows.Forms.Panel();
             this.managerequestpanel = new System.Windows.Forms.Panel();
+            this.button11 = new System.Windows.Forms.Button();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.managetutorspanel.SuspendLayout();
@@ -79,9 +82,8 @@
             this.sidepanel.Controls.Add(this.label1);
             this.sidepanel.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidepanel.Location = new System.Drawing.Point(0, 0);
-            this.sidepanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.sidepanel.Name = "sidepanel";
-            this.sidepanel.Size = new System.Drawing.Size(272, 998);
+            this.sidepanel.Size = new System.Drawing.Size(204, 811);
             this.sidepanel.TabIndex = 1;
             // 
             // button6
@@ -92,13 +94,13 @@
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(12, 894);
-            this.button6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button6.Location = new System.Drawing.Point(9, 726);
             this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(248, 50);
+            this.button6.Size = new System.Drawing.Size(186, 41);
             this.button6.TabIndex = 6;
             this.button6.Text = "Logout";
             this.button6.UseVisualStyleBackColor = true;
+            this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
             // button5
             // 
@@ -107,10 +109,9 @@
             this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(12, 329);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Location = new System.Drawing.Point(9, 267);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(248, 50);
+            this.button5.Size = new System.Drawing.Size(186, 41);
             this.button5.TabIndex = 5;
             this.button5.Text = "Add Moderator";
             this.button5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -123,10 +124,9 @@
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(12, 271);
-            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button4.Location = new System.Drawing.Point(9, 220);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(248, 50);
+            this.button4.Size = new System.Drawing.Size(186, 41);
             this.button4.TabIndex = 4;
             this.button4.Text = "Manage Requests";
             this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -139,10 +139,9 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(12, 213);
-            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Location = new System.Drawing.Point(9, 173);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(248, 50);
+            this.button3.Size = new System.Drawing.Size(186, 41);
             this.button3.TabIndex = 3;
             this.button3.Text = "Manage Tutors";
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -156,10 +155,9 @@
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(12, 155);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Location = new System.Drawing.Point(9, 126);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(248, 50);
+            this.button2.Size = new System.Drawing.Size(186, 41);
             this.button2.TabIndex = 2;
             this.button2.Text = "Manage Students";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -173,10 +171,9 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(12, 97);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Location = new System.Drawing.Point(9, 79);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(248, 50);
+            this.button1.Size = new System.Drawing.Size(186, 41);
             this.button1.TabIndex = 1;
             this.button1.Text = "Overview";
             this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -188,10 +185,9 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Poor Richard", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.label1.Location = new System.Drawing.Point(61, 22);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(46, 18);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(115, 38);
+            this.label1.Size = new System.Drawing.Size(91, 31);
             this.label1.TabIndex = 0;
             this.label1.Text = "Studuo";
             // 
@@ -203,14 +199,16 @@
             this.contentHostpanel.Controls.Add(this.addmoderatorpanel);
             this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.contentHostpanel.Location = new System.Drawing.Point(272, 0);
-            this.contentHostpanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.contentHostpanel.Location = new System.Drawing.Point(204, 0);
             this.contentHostpanel.Name = "contentHostpanel";
-            this.contentHostpanel.Size = new System.Drawing.Size(1440, 998);
+            this.contentHostpanel.Size = new System.Drawing.Size(1080, 811);
             this.contentHostpanel.TabIndex = 2;
             // 
             // managetutorspanel
             // 
+            this.managetutorspanel.Controls.Add(this.button11);
+            this.managetutorspanel.Controls.Add(this.textBox3);
+            this.managetutorspanel.Controls.Add(this.label8);
             this.managetutorspanel.Controls.Add(this.label7);
             this.managetutorspanel.Controls.Add(this.dataGridView3);
             this.managetutorspanel.Controls.Add(this.button9);
@@ -221,39 +219,35 @@
             this.managetutorspanel.Controls.Add(this.dataGridView2);
             this.managetutorspanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managetutorspanel.Location = new System.Drawing.Point(0, 0);
-            this.managetutorspanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.managetutorspanel.Name = "managetutorspanel";
-            this.managetutorspanel.Size = new System.Drawing.Size(1440, 998);
+            this.managetutorspanel.Size = new System.Drawing.Size(1080, 811);
             this.managetutorspanel.TabIndex = 2;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(180, 548);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label7.Location = new System.Drawing.Point(83, 427);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(178, 29);
+            this.label7.Size = new System.Drawing.Size(138, 24);
             this.label7.TabIndex = 13;
             this.label7.Text = "Tutor Requests";
             // 
             // dataGridView3
             // 
             this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView3.Location = new System.Drawing.Point(85, 635);
-            this.dataGridView3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView3.Location = new System.Drawing.Point(64, 516);
             this.dataGridView3.Name = "dataGridView3";
             this.dataGridView3.ReadOnly = true;
             this.dataGridView3.RowHeadersWidth = 51;
-            this.dataGridView3.Size = new System.Drawing.Size(1300, 309);
+            this.dataGridView3.Size = new System.Drawing.Size(975, 251);
             this.dataGridView3.TabIndex = 12;
             // 
             // button9
             // 
-            this.button9.Location = new System.Drawing.Point(735, 90);
-            this.button9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button9.Location = new System.Drawing.Point(511, 73);
             this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(177, 46);
+            this.button9.Size = new System.Drawing.Size(133, 37);
             this.button9.TabIndex = 11;
             this.button9.Text = "Search";
             this.button9.UseVisualStyleBackColor = true;
@@ -261,55 +255,51 @@
             // 
             // button10
             // 
-            this.button10.Location = new System.Drawing.Point(944, 90);
-            this.button10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button10.Location = new System.Drawing.Point(690, 73);
             this.button10.Name = "button10";
-            this.button10.Size = new System.Drawing.Size(177, 46);
+            this.button10.Size = new System.Drawing.Size(133, 37);
             this.button10.TabIndex = 10;
             this.button10.Text = "Delete";
             this.button10.UseVisualStyleBackColor = true;
+            this.button10.Click += new System.EventHandler(this.button10_Click);
             // 
             // textBox2
             // 
             this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox2.Location = new System.Drawing.Point(223, 89);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox2.Location = new System.Drawing.Point(167, 78);
             this.textBox2.Multiline = true;
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(419, 50);
+            this.textBox2.Size = new System.Drawing.Size(315, 32);
             this.textBox2.TabIndex = 9;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(165, 98);
-            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Location = new System.Drawing.Point(75, 83);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(48, 29);
+            this.label5.Size = new System.Drawing.Size(86, 24);
             this.label5.TabIndex = 8;
-            this.label5.Text = "ID :";
+            this.label5.Text = "Tutor ID :";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(180, 43);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Location = new System.Drawing.Point(83, 35);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(164, 29);
+            this.label6.Size = new System.Drawing.Size(128, 24);
             this.label6.TabIndex = 7;
             this.label6.Text = "Search Tutors";
             // 
             // dataGridView2
             // 
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Location = new System.Drawing.Point(85, 185);
-            this.dataGridView2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView2.Location = new System.Drawing.Point(64, 150);
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.ReadOnly = true;
             this.dataGridView2.RowHeadersWidth = 51;
-            this.dataGridView2.Size = new System.Drawing.Size(1300, 309);
+            this.dataGridView2.Size = new System.Drawing.Size(975, 251);
             this.dataGridView2.TabIndex = 6;
             // 
             // managestudentspanel
@@ -322,17 +312,15 @@
             this.managestudentspanel.Controls.Add(this.dataGridView1);
             this.managestudentspanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managestudentspanel.Location = new System.Drawing.Point(0, 0);
-            this.managestudentspanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.managestudentspanel.Name = "managestudentspanel";
-            this.managestudentspanel.Size = new System.Drawing.Size(1440, 998);
+            this.managestudentspanel.Size = new System.Drawing.Size(1080, 811);
             this.managestudentspanel.TabIndex = 1;
             // 
             // button8
             // 
-            this.button8.Location = new System.Drawing.Point(944, 97);
-            this.button8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button8.Location = new System.Drawing.Point(708, 79);
             this.button8.Name = "button8";
-            this.button8.Size = new System.Drawing.Size(177, 46);
+            this.button8.Size = new System.Drawing.Size(133, 37);
             this.button8.TabIndex = 5;
             this.button8.Text = "Delete";
             this.button8.UseVisualStyleBackColor = true;
@@ -340,10 +328,9 @@
             // 
             // button7
             // 
-            this.button7.Location = new System.Drawing.Point(716, 97);
-            this.button7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button7.Location = new System.Drawing.Point(537, 79);
             this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(177, 46);
+            this.button7.Size = new System.Drawing.Size(133, 37);
             this.button7.TabIndex = 4;
             this.button7.Text = "Search";
             this.button7.UseVisualStyleBackColor = true;
@@ -352,21 +339,19 @@
             // textBox1
             // 
             this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.Location = new System.Drawing.Point(253, 97);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox1.Location = new System.Drawing.Point(190, 79);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(419, 50);
+            this.textBox1.Size = new System.Drawing.Size(315, 41);
             this.textBox1.TabIndex = 3;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(196, 107);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Location = new System.Drawing.Point(147, 87);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(48, 29);
+            this.label4.Size = new System.Drawing.Size(37, 24);
             this.label4.TabIndex = 2;
             this.label4.Text = "ID :";
             // 
@@ -374,22 +359,20 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(375, 31);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Location = new System.Drawing.Point(281, 25);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(189, 29);
+            this.label3.Size = new System.Drawing.Size(148, 24);
             this.label3.TabIndex = 1;
             this.label3.Text = "Search Students";
             // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(116, 193);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Location = new System.Drawing.Point(87, 157);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(1141, 588);
+            this.dataGridView1.Size = new System.Drawing.Size(856, 478);
             this.dataGridView1.TabIndex = 0;
             // 
             // overviewpanel
@@ -397,19 +380,17 @@
             this.overviewpanel.Controls.Add(this.label2);
             this.overviewpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.overviewpanel.Location = new System.Drawing.Point(0, 0);
-            this.overviewpanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.overviewpanel.Name = "overviewpanel";
-            this.overviewpanel.Size = new System.Drawing.Size(1440, 998);
+            this.overviewpanel.Size = new System.Drawing.Size(1080, 811);
             this.overviewpanel.TabIndex = 0;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Lucida Bright", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(47, 30);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(35, 24);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(86, 29);
+            this.label2.Size = new System.Drawing.Size(69, 23);
             this.label2.TabIndex = 0;
             this.label2.Text = "label2";
             // 
@@ -417,28 +398,54 @@
             // 
             this.addmoderatorpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.addmoderatorpanel.Location = new System.Drawing.Point(0, 0);
-            this.addmoderatorpanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.addmoderatorpanel.Name = "addmoderatorpanel";
-            this.addmoderatorpanel.Size = new System.Drawing.Size(1440, 998);
+            this.addmoderatorpanel.Size = new System.Drawing.Size(1080, 811);
             this.addmoderatorpanel.TabIndex = 4;
             // 
             // managerequestpanel
             // 
             this.managerequestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managerequestpanel.Location = new System.Drawing.Point(0, 0);
-            this.managerequestpanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.managerequestpanel.Name = "managerequestpanel";
-            this.managerequestpanel.Size = new System.Drawing.Size(1440, 998);
+            this.managerequestpanel.Size = new System.Drawing.Size(1080, 811);
             this.managerequestpanel.TabIndex = 3;
+            // 
+            // button11
+            // 
+            this.button11.Location = new System.Drawing.Point(511, 449);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(133, 37);
+            this.button11.TabIndex = 16;
+            this.button11.Text = "Accept Request";
+            this.button11.UseVisualStyleBackColor = true;
+            this.button11.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // textBox3
+            // 
+            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox3.Location = new System.Drawing.Point(151, 454);
+            this.textBox3.Multiline = true;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(315, 32);
+            this.textBox3.TabIndex = 15;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(108, 456);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(37, 24);
+            this.label8.TabIndex = 14;
+            this.label8.Text = "ID :";
             // 
             // AdminDashboard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1712, 998);
+            this.ClientSize = new System.Drawing.Size(1284, 811);
             this.Controls.Add(this.contentHostpanel);
             this.Controls.Add(this.sidepanel);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "AdminDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AdminDashboard";
@@ -490,5 +497,8 @@
         private System.Windows.Forms.DataGridView dataGridView2;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.DataGridView dataGridView3;
+        private System.Windows.Forms.Button button11;
+        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.Label label8;
     }
 }
