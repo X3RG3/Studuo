@@ -160,16 +160,16 @@ namespace Studuo
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
-          
+
             }
-            
+
         }
 
 
         private void button8_Click(object sender, EventArgs e)
         {
-            
-        
+
+
             string idText = textBox1.Text.Trim();
 
             if (!int.TryParse(idText, out int studentId))
@@ -195,7 +195,7 @@ namespace Studuo
 
                 try
                 {
-                   
+
                     bool isTutor = false;
                     string checkQuery = "SELECT IsTutor FROM Student WHERE StudentId = @Id";
 
@@ -225,7 +225,7 @@ namespace Studuo
                         }
                     }
 
-                  
+
                     string deleteStudent = "DELETE FROM Student WHERE StudentId = @Id";
                     int rowsAffected;
                     using (SqlCommand cmd = new SqlCommand(deleteStudent, connection, transaction))
@@ -530,6 +530,72 @@ namespace Studuo
             Signin signin = new Signin();
             signin.Show();
         }
-    }
-    }
 
+        private void button12_Click(object sender, EventArgs e)
+        {
+            string idText = textBox3.Text.Trim();
+
+            if (!int.TryParse(idText, out int tutorId))
+            {
+                MessageBox.Show("Please enter a valid Tutor ID.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to reject this tutor request?",
+                "Confirm Rejection",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    string deleteQuery = "DELETE FROM Tutors WHERE TutorId = @TutorId";
+
+                    int rowsAffected;
+
+                    using (SqlCommand cmd = new SqlCommand(deleteQuery, connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
+
+                        rowsAffected = cmd.ExecuteNonQuery();
+                    }
+
+                    if (rowsAffected > 0)
+                    {
+                        transaction.Commit();
+
+                        MessageBox.Show("Tutor Rejected successfully!", "Success",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        textBox3.Clear();
+                        FillTutorDataGridView2();
+                    }
+                    else
+                    {
+                        transaction.Rollback();
+
+                        MessageBox.Show("No tutor request was found with this ID.", "Not Found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+
+                    MessageBox.Show("Rejection failed: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+    }
+}

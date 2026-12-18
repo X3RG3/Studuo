@@ -60,6 +60,7 @@
             this.button11 = new System.Windows.Forms.Button();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
+            this.button12 = new System.Windows.Forms.Button();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.managetutorspanel.SuspendLayout();
@@ -206,6 +207,7 @@
             // 
             // managetutorspanel
             // 
+            this.managetutorspanel.Controls.Add(this.button12);
             this.managetutorspanel.Controls.Add(this.button11);
             this.managetutorspanel.Controls.Add(this.textBox3);
             this.managetutorspanel.Controls.Add(this.label8);
@@ -439,6 +441,16 @@
             this.label8.TabIndex = 14;
             this.label8.Text = "ID :";
             // 
+            // button12
+            // 
+            this.button12.Location = new System.Drawing.Point(690, 449);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(133, 37);
+            this.button12.TabIndex = 17;
+            this.button12.Text = "Delete";
+            this.button12.UseVisualStyleBackColor = true;
+            this.button12.Click += new System.EventHandler(this.button12_Click);
+            // 
             // AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -500,5 +512,6 @@
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Button button12;
     }
 }
