@@ -49,7 +49,7 @@ namespace Studuo
             
             if (!int.TryParse(userId, out int id))
             {
-                MessageBox.Show("Id must be a number, like 101.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Id must be a number.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -63,10 +63,11 @@ namespace Studuo
             }
             else if (radioButton2.Checked)     // Tutor
             {
-                query = @"SELECT COUNT(*) FROM Student
-                        WHERE StudentId = @Id
-                        AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
-                         AND IsTutor = 1";
+                query = @"SELECT COUNT(*) FROM Student S
+                            INNER JOIN Tutors T ON T.StudentId = S.StudentId
+                            WHERE S.StudentId = @Id
+                            AND S.Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
+                            AND T.IsActive = 1";
             }
             else                               // Admin
             {

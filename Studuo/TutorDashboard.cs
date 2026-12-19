@@ -23,6 +23,7 @@ namespace Studuo
         {
             InitializeComponent();
             this.tutorId = tutorId;
+            ShowPanel(overviewpanel);
         }
         private void ShowPanel(Panel selectedPanel)
         {
@@ -47,9 +48,10 @@ namespace Studuo
                 FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
                 Status,
                 PDescription
-             FROM Request
-             WHERE ATutorId = @TutorId
-                OR (ATutorId IS NULL AND Status = 'Pending')";
+              FROM Request
+             WHERE StudentId <> @TutorId
+                    AND (ATutorId = @TutorId
+                    OR (ATutorId IS NULL AND Status = 'Pending'))";
 
             try
             {
@@ -107,7 +109,8 @@ namespace Studuo
                 Status,
                 PDescription
              FROM Request
-             WHERE RequestId = @RequestId
+              WHERE RequestId = @RequestId
+               AND StudentId <> @TutorId
                AND (ATutorId = @TutorId
                     OR (ATutorId IS NULL AND Status = 'Pending'))";
 
@@ -178,7 +181,8 @@ namespace Studuo
                     string updateQuery = @"UPDATE Request
                                    SET ATutorId = @TutorId,
                                        Status = 'Accepted'
-                                   WHERE RequestId = @RequestId
+                                     WHERE RequestId = @RequestId
+                                     AND StudentId <> @TutorId
                                      AND (
                                             (ATutorId IS NULL AND Status = 'Pending')
                                             OR (ATutorId = @TutorId AND Status = 'Assigned')

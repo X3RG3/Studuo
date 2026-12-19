@@ -169,7 +169,6 @@ namespace Studuo
         private void button8_Click(object sender, EventArgs e)
         {
 
-
             string idText = textBox1.Text.Trim();
 
             if (!int.TryParse(idText, out int studentId))
@@ -195,40 +194,50 @@ namespace Studuo
 
                 try
                 {
-
-                    bool isTutor = false;
-                    string checkQuery = "SELECT IsTutor FROM Student WHERE StudentId = @Id";
-
-                    using (SqlCommand checkCmd = new SqlCommand(checkQuery, connection, transaction))
+                    // 1) Make sure the student exists
+                    using (SqlCommand checkCmd = new SqlCommand(
+                        "SELECT COUNT(*) FROM Student WHERE StudentId = @Id", connection, transaction))
                     {
                         checkCmd.Parameters.AddWithValue("@Id", studentId);
-                        object value = checkCmd.ExecuteScalar();
 
-                        if (value == null)
+                        if (Convert.ToInt32(checkCmd.ExecuteScalar()) == 0)
                         {
                             transaction.Rollback();
                             MessageBox.Show("No student was found with this ID.", "Error",
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
                             return;
                         }
-
-                        isTutor = value != DBNull.Value && Convert.ToBoolean(value);
                     }
 
-                    if (isTutor)
+                    // 2) Delete everything linked to this student, child tables first
+                    string[] cleanupQueries =
                     {
-                        string deleteTutor = "DELETE FROM Tutor WHERE StudentId = @Id";
-                        using (SqlCommand cmd = new SqlCommand(deleteTutor, connection, transaction))
+                // requests this person was tutoring go back to the pending pool
+                "UPDATE Request SET ATutorId = NULL, Status = 'Pending' WHERE ATutorId = @Id",
+
+                // requests this person made as a student
+                "DELETE FROM Request WHERE StudentId = @Id",
+
+                // tutor application (pending/rejected)
+                "DELETE FROM TutorRequests WHERE StudentId = @Id",
+
+                // approved tutor profile
+                "DELETE FROM Tutors WHERE StudentId = @Id"
+            };
+
+                    foreach (string sql in cleanupQueries)
+                    {
+                        using (SqlCommand cmd = new SqlCommand(sql, connection, transaction))
                         {
                             cmd.Parameters.AddWithValue("@Id", studentId);
                             cmd.ExecuteNonQuery();
                         }
                     }
 
-
-                    string deleteStudent = "DELETE FROM Student WHERE StudentId = @Id";
+                    // 3) Finally delete the student
                     int rowsAffected;
-                    using (SqlCommand cmd = new SqlCommand(deleteStudent, connection, transaction))
+                    using (SqlCommand cmd = new SqlCommand(
+                        "DELETE FROM Student WHERE StudentId = @Id", connection, transaction))
                     {
                         cmd.Parameters.AddWithValue("@Id", studentId);
                         rowsAffected = cmd.ExecuteNonQuery();
@@ -269,8 +278,7 @@ namespace Studuo
                     T.IsActive
                  FROM Tutors T
                  INNER JOIN Student S
-                 ON T.StudentId = S.StudentId
-                 WHERE T.IsActive = 1";
+                 ON T.StudentId = S.StudentId";
             using (SqlConnection con = new SqlConnection(connectionString))
             {
                 using (SqlCommand command = new SqlCommand(query, con))
@@ -289,21 +297,11 @@ namespace Studuo
         }
         private void FillTutorDataGridView2()
         {
-            string query = @"SELECT 
-                    T.TutorId,
-                    T.StudentId,
-                    S.UId,
-                    S.Name,
-                    S.Email,
-                    S.Gender,
-                    S.DOB,
-                    T.Cgpa,
-                    T.Nid,
-                    T.IsActive
-                 FROM Tutors T
-                 INNER JOIN Student S
-                 ON T.StudentId = S.StudentId
-                 WHERE T.IsActive = 0";
+            string query = @"SELECT R.TutorRequestId, R.StudentId, S.UId, S.Name, S.Email,
+                        S.Gender, S.DOB, R.Cgpa, R.Nid, R.Status, R.RequestDate
+                 FROM TutorRequests R
+                 INNER JOIN Student S ON R.StudentId = S.StudentId
+                 WHERE R.Status = 'Pending'";
             using (SqlConnection con = new SqlConnection(connectionString))
             {
                 using (SqlCommand command = new SqlCommand(query, con))
@@ -354,14 +352,12 @@ namespace Studuo
                     FROM Tutors T
                     INNER JOIN Student S
                     ON T.StudentId = S.StudentId
-                    WHERE T.IsActive = 1
-                    AND (
+                    WHERE (
                             CAST(T.TutorId AS NVARCHAR(50)) LIKE @searchTerm
-                            OR CAST(T.StudentId AS NVARCHAR(50)) LIKE @searchTerm
-                            OR S.UId LIKE @searchTerm
-                            OR S.Name LIKE @searchTerm
-                            OR S.Email LIKE @searchTerm
-                    )";
+                                OR CAST(T.StudentId AS NVARCHAR(50)) LIKE @searchTerm
+                                OR S.UId LIKE @searchTerm
+                                OR S.Name LIKE @searchTerm
+                                OR S.Email LIKE @searchTerm)";
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -388,7 +384,7 @@ namespace Studuo
         }
 
         private void button10_Click(object sender, EventArgs e)
-        {
+        {   
             string idText = textBox2.Text.Trim();
 
             if (!int.TryParse(idText, out int tutorId))
@@ -415,7 +411,11 @@ namespace Studuo
 
                 try
                 {
-                    string deleteQuery = "DELETE FROM Tutors WHERE TutorId = @TutorId";
+                    string deleteQuery = @"UPDATE Request SET ATutorId = NULL, Status = 'Pending'
+                                           WHERE ATutorId = @TutorId AND Status IN ('Assigned','Accepted');
+                                                UPDATE Student SET IsTutor = 0 
+                                                WHERE StudentId = (SELECT StudentId FROM Tutors WHERE TutorId = @TutorId); 
+                                                DELETE FROM Tutors WHERE TutorId = @TutorId;";
 
                     int rowsAffected;
 
@@ -458,9 +458,9 @@ namespace Studuo
         {
             string idText = textBox3.Text.Trim();
 
-            if (!int.TryParse(idText, out int tutorId))
+            if (!int.TryParse(idText, out int requestId))
             {
-                MessageBox.Show("Please enter a valid Tutor ID.", "Validation Error",
+                MessageBox.Show("Please enter a valid Request ID.", "Validation Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -477,21 +477,32 @@ namespace Studuo
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-
                 SqlTransaction transaction = connection.BeginTransaction();
 
                 try
                 {
-                    string updateQuery = @"UPDATE Tutors
-                               SET IsActive = 1
-                               WHERE TutorId = @TutorId";
+                    string acceptQuery = @"
+                DECLARE @StudentId INT, @Cgpa DECIMAL(3,2), @Nid NVARCHAR(50);
+
+                SELECT @StudentId = StudentId, @Cgpa = Cgpa, @Nid = Nid
+                FROM TutorRequests
+                WHERE TutorRequestId = @ReqId AND Status = 'Pending';
+
+                IF @StudentId IS NULL
+                    RETURN;
+
+                INSERT INTO Tutors (TutorId, StudentId, Cgpa, Nid, IsActive)
+                VALUES (@StudentId, @StudentId, @Cgpa, @Nid, 1);
+
+                UPDATE Student SET IsTutor = 1 WHERE StudentId = @StudentId;
+
+                DELETE FROM TutorRequests WHERE TutorRequestId = @ReqId;";
 
                     int rowsAffected;
 
-                    using (SqlCommand cmd = new SqlCommand(updateQuery, connection, transaction))
+                    using (SqlCommand cmd = new SqlCommand(acceptQuery, connection, transaction))
                     {
-                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
-
+                        cmd.Parameters.AddWithValue("@ReqId", requestId);
                         rowsAffected = cmd.ExecuteNonQuery();
                     }
 
@@ -510,7 +521,7 @@ namespace Studuo
                     {
                         transaction.Rollback();
 
-                        MessageBox.Show("No tutor was found with this ID.", "Not Found",
+                        MessageBox.Show("No pending application was found with this ID.", "Not Found",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
@@ -535,9 +546,9 @@ namespace Studuo
         {
             string idText = textBox3.Text.Trim();
 
-            if (!int.TryParse(idText, out int tutorId))
+            if (!int.TryParse(idText, out int requestId))
             {
-                MessageBox.Show("Please enter a valid Tutor ID.", "Validation Error",
+                MessageBox.Show("Please enter a valid Request ID.", "Validation Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -559,13 +570,13 @@ namespace Studuo
 
                 try
                 {
-                    string deleteQuery = "DELETE FROM Tutors WHERE TutorId = @TutorId";
+                    string deleteQuery = "UPDATE TutorRequests SET Status = 'Rejected' WHERE TutorRequestId = @ReqId AND Status = 'Pending'";
 
                     int rowsAffected;
 
                     using (SqlCommand cmd = new SqlCommand(deleteQuery, connection, transaction))
                     {
-                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
+                        cmd.Parameters.AddWithValue("@ReqId", requestId);
 
                         rowsAffected = cmd.ExecuteNonQuery();
                     }

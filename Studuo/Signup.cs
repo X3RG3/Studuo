@@ -74,13 +74,13 @@ namespace Studuo
 
                 DECLARE @StudentId INT;
 
-                SELECT @StudentId = ISNULL(MAX(StudentId), 100) + 1
-                FROM dbo.Student WITH (UPDLOCK, HOLDLOCK);
+                SELECT @StudentId = ISNULL(MAX(StudentId), 999) + 1
+                FROM Student WITH (UPDLOCK, HOLDLOCK);
 
                 INSERT INTO dbo.Student
-                (StudentId, UId, Name, Email, Gender, DOB, Password, Department, IsTutor, IsActive)
+                (StudentId, UId, Name, Email, Gender, DOB, Password, Department, IsTutor,PendingReq)
                 VALUES
-                (@StudentId, @UId, @Name, @Email, @Gender, @DOB, @Password, @Department, 0, 1);
+                (@StudentId, @UId, @Name, @Email, @Gender, @DOB, @Password, @Department, 0, 0);
 
                 COMMIT TRANSACTION;
 

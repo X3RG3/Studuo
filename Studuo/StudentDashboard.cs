@@ -449,8 +449,8 @@ namespace Studuo
                     textBox10.Clear();
                     textBox11.Clear();
 
-                    dateTimePicker1.Value = DateTime.Today;
-                    dateTimePicker2.Value = DateTime.Now;
+                    dateTimePicker2.Value = DateTime.Today;
+                    dateTimePicker3.Value = DateTime.Now;
                 }
             }
             catch (SqlException ex)
@@ -560,56 +560,25 @@ namespace Studuo
                         SET XACT_ABORT ON;
                         BEGIN TRANSACTION;
 
-                        DECLARE @TutorId INT;
-
-                        IF NOT EXISTS
-                        (
-                            SELECT 1
-                            FROM Student
-                            WHERE StudentId = @StudentId
-                        )
-                        BEGIN
+                        IF NOT EXISTS (SELECT 1 FROM Student WHERE StudentId = @StudentId)
                             THROW 50001, 'Student record not found.', 1;
-                        END;
 
-                        IF EXISTS
-                        (
-                            SELECT 1
-                            FROM Tutors
-                            WHERE StudentId = @StudentId
-                        )
-                        BEGIN
-                            THROW 50002, 'You have already submitted a tutor application.', 1;
-                        END;
+                        IF EXISTS (SELECT 1 FROM Tutors WHERE StudentId = @StudentId)
+                            THROW 50002, 'You are already a tutor.', 1;
 
-                        SELECT @TutorId = ISNULL(MAX(TutorId), 2999) + 1
-                        FROM Tutors WITH (UPDLOCK, HOLDLOCK);
+                        IF EXISTS (SELECT 1 FROM TutorRequests WHERE StudentId = @StudentId AND Status = 'Pending')
+                            THROW 50003, 'You already have a pending tutor application.', 1;
 
-                        INSERT INTO Tutors
-                        (
-                            TutorId,
-                            Cgpa,
-                            Nid,
-                            IsActive,
-                            StudentId
-                        )
-                        VALUES
-                        (
-                            @TutorId,
-                            @Cgpa,
-                            @Nid,
-                            0,
-                            @StudentId
-                        );
+                        INSERT INTO TutorRequests (StudentId, Cgpa, Nid, Status)
+                        VALUES (@StudentId, @Cgpa, @Nid, 'Pending');
 
+                        DECLARE @NewId INT = SCOPE_IDENTITY();
                         COMMIT TRANSACTION;
-
-                        SELECT @TutorId;
-                    ";
+                        SELECT @NewId;";
 
             try
             {
-                int tutorId;
+                int applicationId;
 
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
@@ -622,17 +591,17 @@ namespace Studuo
 
                         connection.Open();
 
-                        tutorId = Convert.ToInt32(command.ExecuteScalar());
+                        applicationId = Convert.ToInt32(command.ExecuteScalar());
                     }
                 }
 
                 // Success Message
-                if (tutorId >= 3000)
+                if (applicationId > 0)
                 {
                     MessageBox.Show(
-                        "Your tutor application has been submitted successfully!\n\n" +
-                        "Your Tutor ID is: " + tutorId +
-                        "\n\nYour application is currently pending approval.",
+                        "Your tutor application has been submitted!\n\nApplication ID: "
+                        + applicationId
+                        + "\nIt is pending admin approval.",
                         "Application Submitted",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
