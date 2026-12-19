@@ -32,6 +32,9 @@ namespace Studuo
             ShowPanel(overviewpanel);
 
             LoadStudentName();
+            dateTimePicker3.Format = DateTimePickerFormat.Custom;
+            dateTimePicker3.CustomFormat = "hh:mm tt";
+            dateTimePicker3.ShowUpDown = true;
 
         }
 
@@ -386,7 +389,7 @@ namespace Studuo
                                 PreferedDate,
                                 PreferedTime,
                                 Status,
-                                PDesciption
+                                PDescription
                             )
                             VALUES
                             (

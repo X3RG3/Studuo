@@ -597,5 +597,42 @@ namespace Studuo
                 }
             }
         }
+
+        private void FillRequestDataGridView()
+        {
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ISNULL(CAST(ATutorId AS NVARCHAR(50)), 'Unassigned') AS ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+             FROM Request";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    con.Open();
+
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    DataTable dataTable = new DataTable();
+                    dataTable.Load(reader);
+
+                    dataGridView4.DataSource = dataTable;
+                }
+            }
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            ShowPanel(managerequestpanel);
+            FillRequestDataGridView();
+
+        }
     }
 }
