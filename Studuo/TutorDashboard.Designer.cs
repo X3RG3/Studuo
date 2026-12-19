@@ -238,9 +238,9 @@
             // 
             // contenthostpanel
             // 
+            this.contenthostpanel.Controls.Add(this.myprofilepanel);
             this.contenthostpanel.Controls.Add(this.acceptedrequestpanel);
             this.contenthostpanel.Controls.Add(this.requestfeedpanel);
-            this.contenthostpanel.Controls.Add(this.myprofilepanel);
             this.contenthostpanel.Controls.Add(this.overviewpanel);
             this.contenthostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contenthostpanel.Location = new System.Drawing.Point(204, 0);
