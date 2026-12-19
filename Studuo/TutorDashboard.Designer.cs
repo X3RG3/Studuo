@@ -49,11 +49,13 @@
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.textBox2 = new System.Windows.Forms.TextBox();
             this.button9 = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
             this.sidepanel.SuspendLayout();
             this.requestfeedpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.contenthostpanel.SuspendLayout();
             this.acceptedrequestpanel.SuspendLayout();
+            this.myprofilepanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
@@ -269,6 +271,7 @@
             // 
             // myprofilepanel
             // 
+            this.myprofilepanel.Controls.Add(this.label3);
             this.myprofilepanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.myprofilepanel.Location = new System.Drawing.Point(0, 0);
             this.myprofilepanel.Name = "myprofilepanel";
@@ -301,6 +304,15 @@
             this.button9.Text = "button9";
             this.button9.UseVisualStyleBackColor = true;
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(140, 57);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "label3";
+            // 
             // TutorDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -319,6 +331,8 @@
             this.contenthostpanel.ResumeLayout(false);
             this.acceptedrequestpanel.ResumeLayout(false);
             this.acceptedrequestpanel.PerformLayout();
+            this.myprofilepanel.ResumeLayout(false);
+            this.myprofilepanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);
 
@@ -347,5 +361,6 @@
         private System.Windows.Forms.DataGridView dataGridView2;
         private System.Windows.Forms.Button button9;
         private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Label label3;
     }
 }
