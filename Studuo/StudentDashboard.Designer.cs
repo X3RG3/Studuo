@@ -93,13 +93,20 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.label28 = new System.Windows.Forms.Label();
+            this.textBox14 = new System.Windows.Forms.TextBox();
+            this.button11 = new System.Windows.Forms.Button();
+            this.button12 = new System.Windows.Forms.Button();
             this.contentHost.SuspendLayout();
             this.contentpanel.SuspendLayout();
             this.becometutorpanel.SuspendLayout();
             this.requestpanel.SuspendLayout();
             this.profilepanel.SuspendLayout();
             this.overviewpanel.SuspendLayout();
+            this.myrequestspanel.SuspendLayout();
             this.sidepanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
             // contentHost
@@ -116,11 +123,11 @@
             // contentpanel
             // 
             this.contentpanel.BackColor = System.Drawing.Color.White;
+            this.contentpanel.Controls.Add(this.myrequestspanel);
             this.contentpanel.Controls.Add(this.requestpanel);
             this.contentpanel.Controls.Add(this.becometutorpanel);
             this.contentpanel.Controls.Add(this.profilepanel);
             this.contentpanel.Controls.Add(this.overviewpanel);
-            this.contentpanel.Controls.Add(this.myrequestspanel);
             this.contentpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentpanel.Location = new System.Drawing.Point(204, 0);
             this.contentpanel.Name = "contentpanel";
@@ -740,6 +747,11 @@
             // 
             // myrequestspanel
             // 
+            this.myrequestspanel.Controls.Add(this.button12);
+            this.myrequestspanel.Controls.Add(this.button11);
+            this.myrequestspanel.Controls.Add(this.textBox14);
+            this.myrequestspanel.Controls.Add(this.label28);
+            this.myrequestspanel.Controls.Add(this.dataGridView1);
             this.myrequestspanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.myrequestspanel.Location = new System.Drawing.Point(0, 0);
             this.myrequestspanel.Name = "myrequestspanel";
@@ -809,6 +821,7 @@
             this.button4.Text = "My Request";
             this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button3
             // 
@@ -869,6 +882,52 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Studuo";
             // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(120, 237);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(860, 339);
+            this.dataGridView1.TabIndex = 0;
+            // 
+            // label28
+            // 
+            this.label28.AutoSize = true;
+            this.label28.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label28.Location = new System.Drawing.Point(454, 18);
+            this.label28.Name = "label28";
+            this.label28.Size = new System.Drawing.Size(126, 25);
+            this.label28.TabIndex = 1;
+            this.label28.Text = "My Requests";
+            // 
+            // textBox14
+            // 
+            this.textBox14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox14.Location = new System.Drawing.Point(133, 126);
+            this.textBox14.Name = "textBox14";
+            this.textBox14.Size = new System.Drawing.Size(306, 20);
+            this.textBox14.TabIndex = 2;
+            // 
+            // button11
+            // 
+            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button11.Location = new System.Drawing.Point(505, 123);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(75, 23);
+            this.button11.TabIndex = 3;
+            this.button11.Text = "Select";
+            this.button11.UseVisualStyleBackColor = true;
+            // 
+            // button12
+            // 
+            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button12.Location = new System.Drawing.Point(638, 123);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(100, 23);
+            this.button12.TabIndex = 4;
+            this.button12.Text = "Delete Request";
+            this.button12.UseVisualStyleBackColor = true;
+            // 
             // StudentDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -888,8 +947,11 @@
             this.profilepanel.PerformLayout();
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
+            this.myrequestspanel.ResumeLayout(false);
+            this.myrequestspanel.PerformLayout();
             this.sidepanel.ResumeLayout(false);
             this.sidepanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -960,5 +1022,10 @@
         private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.Label label27;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.TextBox textBox14;
+        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Button button11;
     }
 }
