@@ -637,7 +637,144 @@ namespace Studuo
 
         private void button13_Click(object sender, EventArgs e)
         {
+            string searchValue = textBox4.Text.Trim();   
+            if (string.IsNullOrWhiteSpace(searchValue))
+            {
+                MessageBox.Show("Please enter a search term.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ISNULL(CAST(ATutorId AS NVARCHAR(50)), 'Unassigned') AS ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+             FROM Request
+             WHERE CAST(RequestId AS NVARCHAR(50)) LIKE @searchTerm
+                OR CAST(StudentId AS NVARCHAR(50)) LIKE @searchTerm
+                OR CAST(ATutorId AS NVARCHAR(50)) LIKE @searchTerm
+                OR Subject LIKE @searchTerm
+                OR Topic LIKE @searchTerm
+                OR Status LIKE @searchTerm";
 
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", "%" + searchValue + "%");
+
+                    connection.Open();
+
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    DataTable dataTable = new DataTable();
+                    dataTable.Load(reader);
+
+                    dataGridView4.DataSource = dataTable;
+
+                    if (dataTable.Rows.Count == 0)
+                    {
+                        MessageBox.Show("No matching requests found.", "Search Result",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
         }
+
+        private void button15_Click(object sender, EventArgs e)
+        {
+            
+        
+            string searchValue = textBox4.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(searchValue))
+            {
+                MessageBox.Show("Please enter a search term.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string whereClause = @"WHERE CAST(RequestId AS NVARCHAR(50)) LIKE @searchTerm
+                              OR CAST(StudentId AS NVARCHAR(50)) LIKE @searchTerm
+                              OR CAST(ATutorId AS NVARCHAR(50)) LIKE @searchTerm
+                              OR Subject LIKE @searchTerm
+                              OR Topic LIKE @searchTerm
+                              OR Status LIKE @searchTerm";
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    
+                    int matchCount;
+
+                    using (SqlCommand countCmd = new SqlCommand(
+                        "SELECT COUNT(*) FROM Request " + whereClause, connection, transaction))
+                    {
+                        countCmd.Parameters.AddWithValue("@searchTerm", "%" + searchValue + "%");
+                        matchCount = Convert.ToInt32(countCmd.ExecuteScalar());
+                    }
+
+                    if (matchCount == 0)
+                    {
+                        transaction.Rollback();
+
+                        MessageBox.Show("No matching requests found.", "Not Found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+
+                   
+                    DialogResult result = MessageBox.Show(
+                        matchCount + " request(s) will be permanently deleted. Are you sure?",
+                        "Confirm Deletion",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning);
+
+                    if (result != DialogResult.Yes)
+                    {
+                        transaction.Rollback();
+                        return;
+                    }
+
+                    
+                    int rowsAffected;
+
+                    using (SqlCommand cmd = new SqlCommand(
+                        "DELETE FROM Request " + whereClause, connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@searchTerm", "%" + searchValue + "%");
+                        rowsAffected = cmd.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+
+                    MessageBox.Show(rowsAffected + " request(s) deleted successfully!", "Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    textBox4.Clear();
+                    FillRequestDataGridView();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+
+                    MessageBox.Show("Delete failed: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
     }
-}
+    }
+    
+
