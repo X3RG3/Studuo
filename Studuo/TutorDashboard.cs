@@ -270,6 +270,11 @@ namespace Studuo
             ShowPanel(acceptedrequestpanel);
             FillAcceptedRequestDataGridView();
         }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+
+        }
     }
     }
     
