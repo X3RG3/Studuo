@@ -14,7 +14,7 @@ namespace Studuo
 {
     public partial class StudentDashboard : Form
     {
-        
+
         int studentId;
         string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
 
@@ -22,8 +22,8 @@ namespace Studuo
 
         public StudentDashboard()
         {
-            InitializeComponent(); 
-            
+            InitializeComponent();
+
         }
         public StudentDashboard(int studentId)
         {
@@ -186,8 +186,8 @@ namespace Studuo
                             "Success",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
-                            loadProfileData();
-                            LoadStudentName();
+                        loadProfileData();
+                        LoadStudentName();
 
 
                     }
@@ -330,7 +330,7 @@ namespace Studuo
                 return;
             }
 
-           
+
 
             // Date Validation
             if (preferredDate < DateTime.Today)
@@ -345,7 +345,7 @@ namespace Studuo
                 return;
             }
 
-            if(preferredTime < DateTime.Now.TimeOfDay && preferredDate == DateTime.Today)
+            if (preferredTime < DateTime.Now.TimeOfDay && preferredDate == DateTime.Today)
             {
                 MessageBox.Show(
                     "Please select a future time.",
@@ -369,7 +369,7 @@ namespace Studuo
                 return;
             }
 
-            
+
             string query = @"
                             SET XACT_ABORT ON;
                             BEGIN TRANSACTION;
@@ -694,6 +694,148 @@ namespace Studuo
             ShowPanel(myrequestspanel);
             FillRequestDataGridView();
 
+        }
+
+        private void button11_Click(object sender, EventArgs e)
+        {
+            string searchValue = textBox14.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(searchValue))
+            {
+                MessageBox.Show("Please enter a search term.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ISNULL(CAST(ATutorId AS NVARCHAR(50)), 'Unassigned') AS ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+             FROM Request
+             WHERE StudentId = @StudentId
+               AND (
+                    CAST(RequestId AS NVARCHAR(50)) LIKE @searchTerm
+                    OR CAST(ATutorId AS NVARCHAR(50)) LIKE @searchTerm
+                    OR Subject LIKE @searchTerm
+                    OR Topic LIKE @searchTerm
+                    OR Status LIKE @searchTerm
+               )";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@StudentId", studentId);
+                        command.Parameters.AddWithValue("@searchTerm", "%" + searchValue + "%");
+
+                        connection.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            DataTable dataTable = new DataTable();
+                            dataTable.Load(reader);
+
+                            dataGridView1.DataSource = dataTable;
+
+                            if (dataTable.Rows.Count == 0)
+                            {
+                                MessageBox.Show("No matching requests found.", "Search Result",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void textBox14_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+
+
+            string idText = textBox14.Text.Trim();
+
+            if (!int.TryParse(idText, out int requestId))
+            {
+                MessageBox.Show("Please enter a valid Request ID.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this request?",
+                "Confirm Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    string deleteQuery = @"DELETE FROM Request 
+                                   WHERE RequestId = @RequestId 
+                                   AND StudentId = @StudentId";
+
+                    int rowsAffected;
+
+                    using (SqlCommand cmd = new SqlCommand(deleteQuery, connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@RequestId", requestId);
+                        cmd.Parameters.AddWithValue("@StudentId", studentId);
+
+                        rowsAffected = cmd.ExecuteNonQuery();
+                    }
+
+                    if (rowsAffected > 0)
+                    {
+                        transaction.Commit();
+
+                        MessageBox.Show("Request deleted successfully!", "Success",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        textBox14.Clear();
+                        FillRequestDataGridView();
+                    }
+                    else
+                    {
+                        transaction.Rollback();
+
+                        MessageBox.Show("No request was found with this ID for your account.", "Not Found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+
+                    MessageBox.Show("Delete failed: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
     }
 }
