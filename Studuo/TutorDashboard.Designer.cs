@@ -278,15 +278,15 @@
             // dataGridView2
             // 
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Location = new System.Drawing.Point(123, 128);
+            this.dataGridView2.Location = new System.Drawing.Point(124, 220);
             this.dataGridView2.Name = "dataGridView2";
-            this.dataGridView2.Size = new System.Drawing.Size(849, 399);
+            this.dataGridView2.Size = new System.Drawing.Size(849, 444);
             this.dataGridView2.TabIndex = 0;
             // 
             // textBox2
             // 
             this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox2.Location = new System.Drawing.Point(140, 581);
+            this.textBox2.Location = new System.Drawing.Point(198, 79);
             this.textBox2.Multiline = true;
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(291, 40);
@@ -294,7 +294,7 @@
             // 
             // button9
             // 
-            this.button9.Location = new System.Drawing.Point(496, 581);
+            this.button9.Location = new System.Drawing.Point(588, 79);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(231, 40);
             this.button9.TabIndex = 2;
