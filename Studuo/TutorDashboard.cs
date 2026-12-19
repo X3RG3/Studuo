@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Studuo
 {
@@ -50,8 +51,8 @@ namespace Studuo
                 PDescription
               FROM Request
              WHERE StudentId <> @TutorId
-                    AND (ATutorId = @TutorId
-                    OR (ATutorId IS NULL AND Status = 'Pending'))";
+                    AND ATutorId IS NULL
+                    AND Status = 'Pending'";
 
             try
             {
@@ -111,9 +112,8 @@ namespace Studuo
              FROM Request
               WHERE RequestId = @RequestId
                AND StudentId <> @TutorId
-               AND (ATutorId = @TutorId
-                    OR (ATutorId IS NULL AND Status = 'Pending'))";
-
+                AND ATutorId IS NULL
+                AND Status = 'Pending'";
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
@@ -177,16 +177,14 @@ namespace Studuo
 
                 try
                 {
-                    // Shudhu Pending (unassigned) ba nijer assigned request accept kora jabe
+                    
                     string updateQuery = @"UPDATE Request
-                                   SET ATutorId = @TutorId,
-                                       Status = 'Accepted'
-                                     WHERE RequestId = @RequestId
-                                     AND StudentId <> @TutorId
-                                     AND (
-                                            (ATutorId IS NULL AND Status = 'Pending')
-                                            OR (ATutorId = @TutorId AND Status = 'Assigned')
-                                         )";
+                       SET ATutorId = @TutorId,
+                           Status = 'Accepted'
+                       WHERE RequestId = @RequestId
+                         AND StudentId <> @TutorId
+                         AND ATutorId IS NULL
+                         AND Status = 'Pending'";
 
                     int rowsAffected;
 
