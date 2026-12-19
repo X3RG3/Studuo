@@ -301,8 +301,8 @@ namespace Studuo
                             {
                                 textBox4.Text = reader["StudentId"].ToString();
                                 textBox3.Text = reader["Name"].ToString();
-                                textBox5.Text = reader["Email"].ToString();
-                                textBox6.Text = reader["CGPA"] == DBNull.Value
+                                textBox6.Text = reader["Email"].ToString();
+                                textBox5.Text = reader["CGPA"] == DBNull.Value
                                     ? ""
                                     : reader["CGPA"].ToString();
 
