@@ -275,6 +275,61 @@ namespace Studuo
         {
 
         }
+        private void loadProfileData()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string query = @"
+                SELECT Student.Name, Student.Email, Student.StudentId,
+                       Tutors.CGPA, Tutors.NID
+                FROM Student
+                INNER JOIN Tutors
+                ON Student.StudentId = Tutors.StudentId
+                WHERE Student.StudentId = @id";
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@id", tutorId);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                textBox4.Text = reader["StudentId"].ToString();
+                                textBox3.Text = reader["Name"].ToString();
+                                textBox5.Text = reader["Email"].ToString();
+                                textBox6.Text = reader["CGPA"] == DBNull.Value
+                                    ? ""
+                                    : reader["CGPA"].ToString();
+
+                                textBox7.Text = reader["NID"] == DBNull.Value
+                                    ? ""
+                                    : reader["NID"].ToString();
+                            }
+                            else
+                            {
+                                MessageBox.Show("Tutor profile not found!");
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ShowPanel(myprofilepanel);
+            loadProfileData();
+
+        }
     }
     }
     
