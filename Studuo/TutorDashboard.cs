@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -17,6 +18,7 @@ namespace Studuo
             InitializeComponent();
         }
         int tutorId;
+        string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
         public TutorDashboard(int tutorId)
         {
             InitializeComponent();
@@ -33,10 +35,193 @@ namespace Studuo
             selectedPanel.Visible = true;
             selectedPanel.BringToFront();
         }
+        private void FillRequestFeedDataGridView()
+        {
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ISNULL(CAST(ATutorId AS NVARCHAR(50)), 'Unassigned') AS ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+             FROM Request
+             WHERE ATutorId = @TutorId
+                OR (ATutorId IS NULL AND Status = 'Pending')";
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, con))
+                    {
+                        command.Parameters.AddWithValue("@TutorId", tutorId);
+                        con.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            DataTable dataTable = new DataTable();
+                            dataTable.Load(reader);
+
+                            dataGridView1.DataSource = dataTable;
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            ShowPanel(requestfeedpanel);
+             FillRequestFeedDataGridView();
 
         }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+           
+            string idText = textBox1.Text.Trim();
+
+            if (!int.TryParse(idText, out int requestId))
+            {
+                MessageBox.Show("Please enter a valid Request ID.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ISNULL(CAST(ATutorId AS NVARCHAR(50)), 'Unassigned') AS ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+             FROM Request
+             WHERE RequestId = @RequestId
+               AND (ATutorId = @TutorId
+                    OR (ATutorId IS NULL AND Status = 'Pending'))";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@RequestId", requestId);
+                        command.Parameters.AddWithValue("@TutorId", tutorId);
+
+                        connection.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            DataTable dataTable = new DataTable();
+                            dataTable.Load(reader);
+
+                            dataGridView1.DataSource = dataTable;
+
+                            if (dataTable.Rows.Count == 0)
+                            {
+                                MessageBox.Show("No matching request found.", "Search Result",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+           
+            string idText = textBox1.Text.Trim();
+
+            if (!int.TryParse(idText, out int requestId))
+            {
+                MessageBox.Show("Please enter a valid Request ID.", "Validation Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to accept this request?",
+                "Confirm Accept",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    // Shudhu Pending (unassigned) ba nijer assigned request accept kora jabe
+                    string updateQuery = @"UPDATE Request
+                                   SET ATutorId = @TutorId,
+                                       Status = 'Accepted'
+                                   WHERE RequestId = @RequestId
+                                     AND (
+                                            (ATutorId IS NULL AND Status = 'Pending')
+                                            OR (ATutorId = @TutorId AND Status = 'Assigned')
+                                         )";
+
+                    int rowsAffected;
+
+                    using (SqlCommand cmd = new SqlCommand(updateQuery, connection, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
+                        cmd.Parameters.AddWithValue("@RequestId", requestId);
+
+                        rowsAffected = cmd.ExecuteNonQuery();
+                    }
+
+                    if (rowsAffected > 0)
+                    {
+                        transaction.Commit();
+
+                        MessageBox.Show("Request accepted successfully!", "Success",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        textBox1.Clear();
+                        FillRequestFeedDataGridView();
+                    }
+                    else
+                    {
+                        transaction.Rollback();
+
+                        MessageBox.Show("This request cannot be accepted. It may not exist, or it is already accepted by another tutor.",
+                            "Not Available", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+
+                    MessageBox.Show("Accept failed: " + ex.Message, "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
     }
-}
+    }
+    
+
