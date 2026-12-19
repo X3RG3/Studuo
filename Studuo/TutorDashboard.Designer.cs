@@ -36,7 +36,19 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.requestfeedpanel = new System.Windows.Forms.Panel();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.button7 = new System.Windows.Forms.Button();
+            this.button8 = new System.Windows.Forms.Button();
+            this.contenthostpanel = new System.Windows.Forms.Panel();
+            this.myprofilepanel = new System.Windows.Forms.Panel();
+            this.acceptedrequestpanel = new System.Windows.Forms.Panel();
+            this.overviewpanel = new System.Windows.Forms.Panel();
             this.sidepanel.SuspendLayout();
+            this.requestfeedpanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.contenthostpanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -114,6 +126,7 @@
             this.button3.Text = "Request Feed";
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // button2
             // 
@@ -156,17 +169,104 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Studuo";
             // 
+            // requestfeedpanel
+            // 
+            this.requestfeedpanel.Controls.Add(this.button8);
+            this.requestfeedpanel.Controls.Add(this.button7);
+            this.requestfeedpanel.Controls.Add(this.textBox1);
+            this.requestfeedpanel.Controls.Add(this.dataGridView1);
+            this.requestfeedpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.requestfeedpanel.Location = new System.Drawing.Point(0, 0);
+            this.requestfeedpanel.Name = "requestfeedpanel";
+            this.requestfeedpanel.Size = new System.Drawing.Size(1080, 811);
+            this.requestfeedpanel.TabIndex = 2;
+            // 
+            // dataGridView1
+            // 
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView1.Location = new System.Drawing.Point(174, 267);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(695, 341);
+            this.dataGridView1.TabIndex = 0;
+            // 
+            // textBox1
+            // 
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox1.Location = new System.Drawing.Point(183, 138);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(100, 20);
+            this.textBox1.TabIndex = 1;
+            // 
+            // button7
+            // 
+            this.button7.Location = new System.Drawing.Point(395, 139);
+            this.button7.Name = "button7";
+            this.button7.Size = new System.Drawing.Size(75, 23);
+            this.button7.TabIndex = 2;
+            this.button7.Text = "button7";
+            this.button7.UseVisualStyleBackColor = true;
+            // 
+            // button8
+            // 
+            this.button8.Location = new System.Drawing.Point(562, 138);
+            this.button8.Name = "button8";
+            this.button8.Size = new System.Drawing.Size(75, 23);
+            this.button8.TabIndex = 3;
+            this.button8.Text = "button8";
+            this.button8.UseVisualStyleBackColor = true;
+            // 
+            // contenthostpanel
+            // 
+            this.contenthostpanel.Controls.Add(this.requestfeedpanel);
+            this.contenthostpanel.Controls.Add(this.overviewpanel);
+            this.contenthostpanel.Controls.Add(this.acceptedrequestpanel);
+            this.contenthostpanel.Controls.Add(this.myprofilepanel);
+            this.contenthostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.contenthostpanel.Location = new System.Drawing.Point(204, 0);
+            this.contenthostpanel.Name = "contenthostpanel";
+            this.contenthostpanel.Size = new System.Drawing.Size(1080, 811);
+            this.contenthostpanel.TabIndex = 3;
+            // 
+            // myprofilepanel
+            // 
+            this.myprofilepanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.myprofilepanel.Location = new System.Drawing.Point(0, 0);
+            this.myprofilepanel.Name = "myprofilepanel";
+            this.myprofilepanel.Size = new System.Drawing.Size(1080, 811);
+            this.myprofilepanel.TabIndex = 3;
+            // 
+            // acceptedrequestpanel
+            // 
+            this.acceptedrequestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.acceptedrequestpanel.Location = new System.Drawing.Point(0, 0);
+            this.acceptedrequestpanel.Name = "acceptedrequestpanel";
+            this.acceptedrequestpanel.Size = new System.Drawing.Size(1080, 811);
+            this.acceptedrequestpanel.TabIndex = 4;
+            // 
+            // overviewpanel
+            // 
+            this.overviewpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.overviewpanel.Location = new System.Drawing.Point(0, 0);
+            this.overviewpanel.Name = "overviewpanel";
+            this.overviewpanel.Size = new System.Drawing.Size(1080, 811);
+            this.overviewpanel.TabIndex = 4;
+            // 
             // TutorDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1284, 811);
+            this.Controls.Add(this.contenthostpanel);
             this.Controls.Add(this.sidepanel);
             this.Name = "TutorDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "TutorDashboard";
             this.sidepanel.ResumeLayout(false);
             this.sidepanel.PerformLayout();
+            this.requestfeedpanel.ResumeLayout(false);
+            this.requestfeedpanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.contenthostpanel.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -181,5 +281,14 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel requestfeedpanel;
+        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Button button7;
+        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.Button button8;
+        private System.Windows.Forms.Panel contenthostpanel;
+        private System.Windows.Forms.Panel acceptedrequestpanel;
+        private System.Windows.Forms.Panel myprofilepanel;
+        private System.Windows.Forms.Panel overviewpanel;
     }
 }

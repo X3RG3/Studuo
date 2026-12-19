@@ -22,5 +22,21 @@ namespace Studuo
             InitializeComponent();
             this.tutorId = tutorId;
         }
+        private void ShowPanel(Panel selectedPanel)
+        {
+            overviewpanel.Visible = false;
+            requestfeedpanel.Visible = false;
+            acceptedrequestpanel.Visible = false;
+            myprofilepanel.Visible = false;
+            
+
+            selectedPanel.Visible = true;
+            selectedPanel.BringToFront();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
