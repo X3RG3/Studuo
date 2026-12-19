@@ -38,6 +38,10 @@
             this.label1 = new System.Windows.Forms.Label();
             this.contentHostpanel = new System.Windows.Forms.Panel();
             this.managetutorspanel = new System.Windows.Forms.Panel();
+            this.button12 = new System.Windows.Forms.Button();
+            this.button11 = new System.Windows.Forms.Button();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.dataGridView3 = new System.Windows.Forms.DataGridView();
             this.button9 = new System.Windows.Forms.Button();
@@ -57,10 +61,13 @@
             this.label2 = new System.Windows.Forms.Label();
             this.addmoderatorpanel = new System.Windows.Forms.Panel();
             this.managerequestpanel = new System.Windows.Forms.Panel();
-            this.button11 = new System.Windows.Forms.Button();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.label8 = new System.Windows.Forms.Label();
-            this.button12 = new System.Windows.Forms.Button();
+            this.dataGridView4 = new System.Windows.Forms.DataGridView();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.button13 = new System.Windows.Forms.Button();
+            this.button14 = new System.Windows.Forms.Button();
+            this.button15 = new System.Windows.Forms.Button();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.managetutorspanel.SuspendLayout();
@@ -69,6 +76,8 @@
             this.managestudentspanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.overviewpanel.SuspendLayout();
+            this.managerequestpanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).BeginInit();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -194,11 +203,11 @@
             // 
             // contentHostpanel
             // 
+            this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Controls.Add(this.managetutorspanel);
             this.contentHostpanel.Controls.Add(this.managestudentspanel);
             this.contentHostpanel.Controls.Add(this.overviewpanel);
             this.contentHostpanel.Controls.Add(this.addmoderatorpanel);
-            this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentHostpanel.Location = new System.Drawing.Point(204, 0);
             this.contentHostpanel.Name = "contentHostpanel";
@@ -224,6 +233,45 @@
             this.managetutorspanel.Name = "managetutorspanel";
             this.managetutorspanel.Size = new System.Drawing.Size(1080, 811);
             this.managetutorspanel.TabIndex = 2;
+            // 
+            // button12
+            // 
+            this.button12.Location = new System.Drawing.Point(690, 449);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(133, 37);
+            this.button12.TabIndex = 17;
+            this.button12.Text = "Delete";
+            this.button12.UseVisualStyleBackColor = true;
+            this.button12.Click += new System.EventHandler(this.button12_Click);
+            // 
+            // button11
+            // 
+            this.button11.Location = new System.Drawing.Point(511, 449);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(133, 37);
+            this.button11.TabIndex = 16;
+            this.button11.Text = "Accept Request";
+            this.button11.UseVisualStyleBackColor = true;
+            this.button11.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // textBox3
+            // 
+            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox3.Location = new System.Drawing.Point(151, 454);
+            this.textBox3.Multiline = true;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(315, 32);
+            this.textBox3.TabIndex = 15;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(108, 456);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(37, 24);
+            this.label8.TabIndex = 14;
+            this.label8.Text = "ID :";
             // 
             // label7
             // 
@@ -406,50 +454,85 @@
             // 
             // managerequestpanel
             // 
+            this.managerequestpanel.Controls.Add(this.button15);
+            this.managerequestpanel.Controls.Add(this.button14);
+            this.managerequestpanel.Controls.Add(this.button13);
+            this.managerequestpanel.Controls.Add(this.textBox4);
+            this.managerequestpanel.Controls.Add(this.label10);
+            this.managerequestpanel.Controls.Add(this.label9);
+            this.managerequestpanel.Controls.Add(this.dataGridView4);
             this.managerequestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.managerequestpanel.Location = new System.Drawing.Point(0, 0);
             this.managerequestpanel.Name = "managerequestpanel";
             this.managerequestpanel.Size = new System.Drawing.Size(1080, 811);
             this.managerequestpanel.TabIndex = 3;
             // 
-            // button11
+            // dataGridView4
             // 
-            this.button11.Location = new System.Drawing.Point(511, 449);
-            this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(133, 37);
-            this.button11.TabIndex = 16;
-            this.button11.Text = "Accept Request";
-            this.button11.UseVisualStyleBackColor = true;
-            this.button11.Click += new System.EventHandler(this.button11_Click);
+            this.dataGridView4.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView4.Location = new System.Drawing.Point(101, 296);
+            this.dataGridView4.Name = "dataGridView4";
+            this.dataGridView4.Size = new System.Drawing.Size(907, 471);
+            this.dataGridView4.TabIndex = 0;
             // 
-            // textBox3
+            // label9
             // 
-            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox3.Location = new System.Drawing.Point(151, 454);
-            this.textBox3.Multiline = true;
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(315, 32);
-            this.textBox3.TabIndex = 15;
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(396, 9);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(208, 29);
+            this.label9.TabIndex = 1;
+            this.label9.Text = "Manage Requests";
             // 
-            // label8
+            // label10
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(108, 456);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(37, 24);
-            this.label8.TabIndex = 14;
-            this.label8.Text = "ID :";
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(107, 73);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(208, 29);
+            this.label10.TabIndex = 2;
+            this.label10.Text = "Manage Requests";
             // 
-            // button12
+            // textBox4
             // 
-            this.button12.Location = new System.Drawing.Point(690, 449);
-            this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(133, 37);
-            this.button12.TabIndex = 17;
-            this.button12.Text = "Delete";
-            this.button12.UseVisualStyleBackColor = true;
-            this.button12.Click += new System.EventHandler(this.button12_Click);
+            this.textBox4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox4.Location = new System.Drawing.Point(112, 157);
+            this.textBox4.Multiline = true;
+            this.textBox4.Name = "textBox4";
+            this.textBox4.Size = new System.Drawing.Size(247, 36);
+            this.textBox4.TabIndex = 3;
+            // 
+            // button13
+            // 
+            this.button13.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button13.Location = new System.Drawing.Point(431, 157);
+            this.button13.Name = "button13";
+            this.button13.Size = new System.Drawing.Size(122, 36);
+            this.button13.TabIndex = 4;
+            this.button13.Text = "Select Request";
+            this.button13.UseVisualStyleBackColor = true;
+            // 
+            // button14
+            // 
+            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button14.Location = new System.Drawing.Point(586, 157);
+            this.button14.Name = "button14";
+            this.button14.Size = new System.Drawing.Size(122, 36);
+            this.button14.TabIndex = 5;
+            this.button14.Text = "Assign Tutor";
+            this.button14.UseVisualStyleBackColor = true;
+            // 
+            // button15
+            // 
+            this.button15.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button15.Location = new System.Drawing.Point(747, 157);
+            this.button15.Name = "button15";
+            this.button15.Size = new System.Drawing.Size(122, 36);
+            this.button15.TabIndex = 6;
+            this.button15.Text = "Delete Request";
+            this.button15.UseVisualStyleBackColor = true;
             // 
             // AdminDashboard
             // 
@@ -474,6 +557,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
+            this.managerequestpanel.ResumeLayout(false);
+            this.managerequestpanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -513,5 +599,12 @@
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.DataGridView dataGridView4;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.Button button15;
+        private System.Windows.Forms.Button button14;
+        private System.Windows.Forms.Button button13;
     }
 }
