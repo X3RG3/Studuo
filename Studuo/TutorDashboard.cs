@@ -223,6 +223,53 @@ namespace Studuo
                 }
             }
         }
+        private void FillAcceptedRequestDataGridView()
+        {
+            string query = @"SELECT 
+                RequestId,
+                StudentId,
+                ATutorId,
+                Subject,
+                Topic,
+                PreferedDate,
+                FORMAT(CAST(PreferedTime AS DATETIME), 'hh:mm tt') AS PreferedTime,
+                Status,
+                PDescription
+              FROM Request
+             WHERE StudentId <> @TutorId
+                    AND ATutorId =  @TutorId
+                    AND Status = 'Accepted'";
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, con))
+                    {
+                        command.Parameters.AddWithValue("@TutorId", tutorId);
+                        con.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            DataTable dataTable = new DataTable();
+                            dataTable.Load(reader);
+
+                            dataGridView2.DataSource = dataTable;
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private void button4_Click(object sender, EventArgs e)
+        {
+            ShowPanel(acceptedrequestpanel);
+            FillAcceptedRequestDataGridView();
+        }
     }
     }
     

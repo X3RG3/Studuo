@@ -117,6 +117,7 @@
             this.button4.Text = "Accepted Requests";
             this.button4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button4.UseVisualStyleBackColor = true;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button3
             // 
@@ -237,8 +238,8 @@
             // 
             // contenthostpanel
             // 
-            this.contenthostpanel.Controls.Add(this.requestfeedpanel);
             this.contenthostpanel.Controls.Add(this.acceptedrequestpanel);
+            this.contenthostpanel.Controls.Add(this.requestfeedpanel);
             this.contenthostpanel.Controls.Add(this.myprofilepanel);
             this.contenthostpanel.Controls.Add(this.overviewpanel);
             this.contenthostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
