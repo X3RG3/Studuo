@@ -42,20 +42,6 @@
             this.label29 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.requestpanel = new System.Windows.Forms.Panel();
-            this.dateTimePicker3 = new System.Windows.Forms.DateTimePicker();
-            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
-            this.label21 = new System.Windows.Forms.Label();
-            this.label20 = new System.Windows.Forms.Label();
-            this.button9 = new System.Windows.Forms.Button();
-            this.textBox11 = new System.Windows.Forms.TextBox();
-            this.label19 = new System.Windows.Forms.Label();
-            this.textBox10 = new System.Windows.Forms.TextBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.label17 = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.myrequestspanel = new System.Windows.Forms.Panel();
             this.profilepanel = new System.Windows.Forms.Panel();
             this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.label15 = new System.Windows.Forms.Label();
@@ -80,6 +66,20 @@
             this.label5 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.requestpanel = new System.Windows.Forms.Panel();
+            this.dateTimePicker3 = new System.Windows.Forms.DateTimePicker();
+            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
+            this.label21 = new System.Windows.Forms.Label();
+            this.label20 = new System.Windows.Forms.Label();
+            this.button9 = new System.Windows.Forms.Button();
+            this.textBox11 = new System.Windows.Forms.TextBox();
+            this.label19 = new System.Windows.Forms.Label();
+            this.textBox10 = new System.Windows.Forms.TextBox();
+            this.label18 = new System.Windows.Forms.Label();
+            this.textBox9 = new System.Windows.Forms.TextBox();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label16 = new System.Windows.Forms.Label();
+            this.myrequestspanel = new System.Windows.Forms.Panel();
             this.button12 = new System.Windows.Forms.Button();
             this.button11 = new System.Windows.Forms.Button();
             this.textBox14 = new System.Windows.Forms.TextBox();
@@ -112,9 +112,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.profilepanel.SuspendLayout();
             this.requestpanel.SuspendLayout();
             this.myrequestspanel.SuspendLayout();
-            this.profilepanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.becometutorpanel.SuspendLayout();
             this.sidepanel.SuspendLayout();
@@ -134,10 +134,10 @@
             // contentpanel
             // 
             this.contentpanel.BackColor = System.Drawing.Color.White;
+            this.contentpanel.Controls.Add(this.myrequestspanel);
             this.contentpanel.Controls.Add(this.overviewpanel);
             this.contentpanel.Controls.Add(this.profilepanel);
             this.contentpanel.Controls.Add(this.requestpanel);
-            this.contentpanel.Controls.Add(this.myrequestspanel);
             this.contentpanel.Controls.Add(this.becometutorpanel);
             this.contentpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentpanel.Location = new System.Drawing.Point(204, 0);
@@ -172,10 +172,14 @@
             // 
             // dataGridView2
             // 
+            this.dataGridView2.AllowUserToResizeRows = false;
+            this.dataGridView2.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridView2.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView2.Location = new System.Drawing.Point(85, 389);
-            this.dataGridView2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dataGridView2.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.RowHeadersVisible = false;
             this.dataGridView2.RowHeadersWidth = 51;
             this.dataGridView2.RowTemplate.Height = 24;
             this.dataGridView2.Size = new System.Drawing.Size(895, 369);
@@ -187,7 +191,7 @@
             this.panel2.Controls.Add(this.label31);
             this.panel2.Controls.Add(this.label32);
             this.panel2.Location = new System.Drawing.Point(640, 132);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(308, 176);
             this.panel2.TabIndex = 3;
@@ -219,7 +223,7 @@
             this.panel1.Controls.Add(this.label30);
             this.panel1.Controls.Add(this.label29);
             this.panel1.Location = new System.Drawing.Point(145, 132);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(300, 176);
             this.panel1.TabIndex = 2;
@@ -264,162 +268,6 @@
             this.label2.Size = new System.Drawing.Size(79, 29);
             this.label2.TabIndex = 0;
             this.label2.Text = "label2";
-            // 
-            // requestpanel
-            // 
-            this.requestpanel.Controls.Add(this.dateTimePicker3);
-            this.requestpanel.Controls.Add(this.dateTimePicker2);
-            this.requestpanel.Controls.Add(this.label21);
-            this.requestpanel.Controls.Add(this.label20);
-            this.requestpanel.Controls.Add(this.button9);
-            this.requestpanel.Controls.Add(this.textBox11);
-            this.requestpanel.Controls.Add(this.label19);
-            this.requestpanel.Controls.Add(this.textBox10);
-            this.requestpanel.Controls.Add(this.label18);
-            this.requestpanel.Controls.Add(this.textBox9);
-            this.requestpanel.Controls.Add(this.label17);
-            this.requestpanel.Controls.Add(this.label16);
-            this.requestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.requestpanel.Location = new System.Drawing.Point(0, 0);
-            this.requestpanel.Name = "requestpanel";
-            this.requestpanel.Size = new System.Drawing.Size(1080, 811);
-            this.requestpanel.TabIndex = 1;
-            // 
-            // dateTimePicker3
-            // 
-            this.dateTimePicker3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateTimePicker3.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dateTimePicker3.Location = new System.Drawing.Point(648, 549);
-            this.dateTimePicker3.Name = "dateTimePicker3";
-            this.dateTimePicker3.ShowUpDown = true;
-            this.dateTimePicker3.Size = new System.Drawing.Size(139, 30);
-            this.dateTimePicker3.TabIndex = 12;
-            // 
-            // dateTimePicker2
-            // 
-            this.dateTimePicker2.CustomFormat = "dd/MM/yyyy";
-            this.dateTimePicker2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateTimePicker2.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTimePicker2.Location = new System.Drawing.Point(207, 549);
-            this.dateTimePicker2.Name = "dateTimePicker2";
-            this.dateTimePicker2.Size = new System.Drawing.Size(183, 30);
-            this.dateTimePicker2.TabIndex = 11;
-            // 
-            // label21
-            // 
-            this.label21.AutoSize = true;
-            this.label21.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.Location = new System.Drawing.Point(505, 549);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(137, 21);
-            this.label21.TabIndex = 10;
-            this.label21.Text = "Preferred Time :";
-            // 
-            // label20
-            // 
-            this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.Location = new System.Drawing.Point(51, 549);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(134, 21);
-            this.label20.TabIndex = 9;
-            this.label20.Text = "Preferred Date :";
-            // 
-            // button9
-            // 
-            this.button9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(111)))), ((int)(((byte)(78)))));
-            this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button9.ForeColor = System.Drawing.Color.White;
-            this.button9.Location = new System.Drawing.Point(55, 667);
-            this.button9.Name = "button9";
-            this.button9.Size = new System.Drawing.Size(200, 40);
-            this.button9.TabIndex = 8;
-            this.button9.Text = "Submit Request";
-            this.button9.UseVisualStyleBackColor = false;
-            this.button9.Click += new System.EventHandler(this.button9_Click);
-            // 
-            // textBox11
-            // 
-            this.textBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox11.Location = new System.Drawing.Point(55, 429);
-            this.textBox11.Multiline = true;
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(735, 84);
-            this.textBox11.TabIndex = 7;
-            // 
-            // label19
-            // 
-            this.label19.AutoSize = true;
-            this.label19.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.Location = new System.Drawing.Point(51, 389);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(179, 21);
-            this.label19.TabIndex = 6;
-            this.label19.Text = "Problem Description :";
-            // 
-            // textBox10
-            // 
-            this.textBox10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox10.Location = new System.Drawing.Point(55, 303);
-            this.textBox10.Multiline = true;
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(735, 45);
-            this.textBox10.TabIndex = 5;
-            // 
-            // label18
-            // 
-            this.label18.AutoSize = true;
-            this.label18.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label18.Location = new System.Drawing.Point(51, 263);
-            this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(63, 21);
-            this.label18.TabIndex = 4;
-            this.label18.Text = "Topic :";
-            // 
-            // textBox9
-            // 
-            this.textBox9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox9.Location = new System.Drawing.Point(55, 186);
-            this.textBox9.Multiline = true;
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(735, 45);
-            this.textBox9.TabIndex = 3;
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.Location = new System.Drawing.Point(51, 146);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(76, 21);
-            this.label17.TabIndex = 2;
-            this.label17.Text = "Subject :";
-            this.label17.Click += new System.EventHandler(this.label17_Click);
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Modern No. 20", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.Location = new System.Drawing.Point(50, 57);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(217, 29);
-            this.label16.TabIndex = 1;
-            this.label16.Text = "Request for Tutors";
-            // 
-            // myrequestspanel
-            // 
-            this.myrequestspanel.Controls.Add(this.button12);
-            this.myrequestspanel.Controls.Add(this.button11);
-            this.myrequestspanel.Controls.Add(this.textBox14);
-            this.myrequestspanel.Controls.Add(this.label28);
-            this.myrequestspanel.Controls.Add(this.dataGridView1);
-            this.myrequestspanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.myrequestspanel.Location = new System.Drawing.Point(0, 0);
-            this.myrequestspanel.Name = "myrequestspanel";
-            this.myrequestspanel.Size = new System.Drawing.Size(1080, 811);
-            this.myrequestspanel.TabIndex = 2;
-            this.myrequestspanel.Visible = false;
             // 
             // profilepanel
             // 
@@ -698,6 +546,162 @@
             this.label4.TabIndex = 0;
             this.label4.Text = "My Profile";
             // 
+            // requestpanel
+            // 
+            this.requestpanel.Controls.Add(this.dateTimePicker3);
+            this.requestpanel.Controls.Add(this.dateTimePicker2);
+            this.requestpanel.Controls.Add(this.label21);
+            this.requestpanel.Controls.Add(this.label20);
+            this.requestpanel.Controls.Add(this.button9);
+            this.requestpanel.Controls.Add(this.textBox11);
+            this.requestpanel.Controls.Add(this.label19);
+            this.requestpanel.Controls.Add(this.textBox10);
+            this.requestpanel.Controls.Add(this.label18);
+            this.requestpanel.Controls.Add(this.textBox9);
+            this.requestpanel.Controls.Add(this.label17);
+            this.requestpanel.Controls.Add(this.label16);
+            this.requestpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.requestpanel.Location = new System.Drawing.Point(0, 0);
+            this.requestpanel.Name = "requestpanel";
+            this.requestpanel.Size = new System.Drawing.Size(1080, 811);
+            this.requestpanel.TabIndex = 1;
+            // 
+            // dateTimePicker3
+            // 
+            this.dateTimePicker3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateTimePicker3.Format = System.Windows.Forms.DateTimePickerFormat.Time;
+            this.dateTimePicker3.Location = new System.Drawing.Point(648, 549);
+            this.dateTimePicker3.Name = "dateTimePicker3";
+            this.dateTimePicker3.ShowUpDown = true;
+            this.dateTimePicker3.Size = new System.Drawing.Size(139, 30);
+            this.dateTimePicker3.TabIndex = 12;
+            // 
+            // dateTimePicker2
+            // 
+            this.dateTimePicker2.CustomFormat = "dd/MM/yyyy";
+            this.dateTimePicker2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateTimePicker2.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dateTimePicker2.Location = new System.Drawing.Point(207, 549);
+            this.dateTimePicker2.Name = "dateTimePicker2";
+            this.dateTimePicker2.Size = new System.Drawing.Size(183, 30);
+            this.dateTimePicker2.TabIndex = 11;
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.Location = new System.Drawing.Point(505, 549);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(137, 21);
+            this.label21.TabIndex = 10;
+            this.label21.Text = "Preferred Time :";
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.Location = new System.Drawing.Point(51, 549);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(134, 21);
+            this.label20.TabIndex = 9;
+            this.label20.Text = "Preferred Date :";
+            // 
+            // button9
+            // 
+            this.button9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(47)))), ((int)(((byte)(111)))), ((int)(((byte)(78)))));
+            this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button9.ForeColor = System.Drawing.Color.White;
+            this.button9.Location = new System.Drawing.Point(55, 667);
+            this.button9.Name = "button9";
+            this.button9.Size = new System.Drawing.Size(200, 40);
+            this.button9.TabIndex = 8;
+            this.button9.Text = "Submit Request";
+            this.button9.UseVisualStyleBackColor = false;
+            this.button9.Click += new System.EventHandler(this.button9_Click);
+            // 
+            // textBox11
+            // 
+            this.textBox11.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox11.Location = new System.Drawing.Point(55, 429);
+            this.textBox11.Multiline = true;
+            this.textBox11.Name = "textBox11";
+            this.textBox11.Size = new System.Drawing.Size(735, 84);
+            this.textBox11.TabIndex = 7;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.Location = new System.Drawing.Point(51, 389);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(179, 21);
+            this.label19.TabIndex = 6;
+            this.label19.Text = "Problem Description :";
+            // 
+            // textBox10
+            // 
+            this.textBox10.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox10.Location = new System.Drawing.Point(55, 303);
+            this.textBox10.Multiline = true;
+            this.textBox10.Name = "textBox10";
+            this.textBox10.Size = new System.Drawing.Size(735, 45);
+            this.textBox10.TabIndex = 5;
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label18.Location = new System.Drawing.Point(51, 263);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(63, 21);
+            this.label18.TabIndex = 4;
+            this.label18.Text = "Topic :";
+            // 
+            // textBox9
+            // 
+            this.textBox9.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox9.Location = new System.Drawing.Point(55, 186);
+            this.textBox9.Multiline = true;
+            this.textBox9.Name = "textBox9";
+            this.textBox9.Size = new System.Drawing.Size(735, 45);
+            this.textBox9.TabIndex = 3;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Modern No. 20", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.Location = new System.Drawing.Point(51, 146);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(76, 21);
+            this.label17.TabIndex = 2;
+            this.label17.Text = "Subject :";
+            this.label17.Click += new System.EventHandler(this.label17_Click);
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Modern No. 20", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.Location = new System.Drawing.Point(50, 57);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(217, 29);
+            this.label16.TabIndex = 1;
+            this.label16.Text = "Request for Tutors";
+            // 
+            // myrequestspanel
+            // 
+            this.myrequestspanel.Controls.Add(this.button12);
+            this.myrequestspanel.Controls.Add(this.button11);
+            this.myrequestspanel.Controls.Add(this.textBox14);
+            this.myrequestspanel.Controls.Add(this.label28);
+            this.myrequestspanel.Controls.Add(this.dataGridView1);
+            this.myrequestspanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.myrequestspanel.Location = new System.Drawing.Point(0, 0);
+            this.myrequestspanel.Name = "myrequestspanel";
+            this.myrequestspanel.Size = new System.Drawing.Size(1080, 811);
+            this.myrequestspanel.TabIndex = 2;
+            this.myrequestspanel.Visible = false;
+            // 
             // button12
             // 
             this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -741,10 +745,14 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.AllowUserToResizeRows = false;
+            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridView1.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(120, 237);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.Size = new System.Drawing.Size(860, 339);
             this.dataGridView1.TabIndex = 0;
@@ -797,7 +805,7 @@
             this.richTextBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.richTextBox1.Font = new System.Drawing.Font("Arial", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.richTextBox1.Location = new System.Drawing.Point(74, 341);
-            this.richTextBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.richTextBox1.Margin = new System.Windows.Forms.Padding(2);
             this.richTextBox1.Name = "richTextBox1";
             this.richTextBox1.ReadOnly = true;
             this.richTextBox1.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.None;
@@ -859,7 +867,7 @@
             this.button10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button10.ForeColor = System.Drawing.Color.White;
             this.button10.Location = new System.Drawing.Point(74, 595);
-            this.button10.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.button10.Margin = new System.Windows.Forms.Padding(2);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(160, 40);
             this.button10.TabIndex = 4;
@@ -872,7 +880,7 @@
             this.textBox13.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBox13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBox13.Location = new System.Drawing.Point(427, 198);
-            this.textBox13.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBox13.Margin = new System.Windows.Forms.Padding(2);
             this.textBox13.Multiline = true;
             this.textBox13.Name = "textBox13";
             this.textBox13.Size = new System.Drawing.Size(256, 41);
@@ -884,7 +892,7 @@
             this.textBox12.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBox12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBox12.Location = new System.Drawing.Point(68, 198);
-            this.textBox12.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBox12.Margin = new System.Windows.Forms.Padding(2);
             this.textBox12.Multiline = true;
             this.textBox12.Name = "textBox12";
             this.textBox12.Size = new System.Drawing.Size(256, 41);
@@ -1053,12 +1061,12 @@
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.profilepanel.ResumeLayout(false);
+            this.profilepanel.PerformLayout();
             this.requestpanel.ResumeLayout(false);
             this.requestpanel.PerformLayout();
             this.myrequestspanel.ResumeLayout(false);
             this.myrequestspanel.PerformLayout();
-            this.profilepanel.ResumeLayout(false);
-            this.profilepanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.becometutorpanel.ResumeLayout(false);
             this.becometutorpanel.PerformLayout();

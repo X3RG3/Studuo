@@ -175,9 +175,7 @@ namespace Studuo
                         Name,
                         Email,
                         Gender,
-                        DOB,
-                        PendingReq,
-                        Done
+                        DOB
                      FROM Student";
 
             using (SqlConnection con = new SqlConnection(connectionString))
