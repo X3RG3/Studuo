@@ -36,6 +36,7 @@ namespace Studuo
             dateTimePicker3.CustomFormat = "hh:mm tt";
             dateTimePicker3.ShowUpDown = true;
             FillUpcomingSessionsDataGridView();
+            LoadRequestCounts();
 
         }
 
@@ -77,12 +78,50 @@ namespace Studuo
             }
         }
 
+        private void LoadRequestCounts()
+        {
+            string query = @"SELECT
+            SUM(CASE WHEN Status = 'Pending' THEN 1 ELSE 0 END) AS PendingCount,
+            SUM(CASE WHEN Status = 'Accepted' THEN 1 ELSE 0 END) AS AcceptedCount
+        FROM Request
+        WHERE StudentId = @StudentId";
 
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@StudentId", studentId);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                int pending = reader["PendingCount"] == DBNull.Value ? 0 : Convert.ToInt32(reader["PendingCount"]);
+                                int accepted = reader["AcceptedCount"] == DBNull.Value ? 0 : Convert.ToInt32(reader["AcceptedCount"]);
+
+                                label30.Text = pending.ToString();
+                                label31.Text = accepted.ToString();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             ShowPanel(overviewpanel);
             LoadStudentName();
             FillUpcomingSessionsDataGridView();
+            LoadRequestCounts();
         }
         private void FillUpcomingSessionsDataGridView()
         {

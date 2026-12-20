@@ -27,6 +27,7 @@ namespace Studuo
             ShowPanel(overviewpanel);
             LoadTutorName();
             FillTutorSessionsDataGridView();
+            LoadTutorRequestCounts();
         }
 
         private void LoadTutorName()
@@ -391,12 +392,60 @@ namespace Studuo
                 }
             }
         }
+        private void LoadTutorRequestCounts()
+        {
+            string query = @"SELECT
+            (SELECT COUNT(*) 
+             FROM Request 
+             WHERE ATutorId = @TutorId 
+               AND Status = 'Accepted') AS AcceptedCount,
+            (SELECT COUNT(*) 
+             FROM Request 
+             WHERE StudentId <> @TutorId 
+               AND ATutorId IS NULL 
+               AND Status = 'Pending') AS PendingCount";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                label31.Text = reader["AcceptedCount"].ToString();
+                                label33.Text = reader["PendingCount"].ToString();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             ShowPanel(overviewpanel);
             FillTutorSessionsDataGridView();
             FillAcceptedRequestDataGridView();
+            LoadTutorRequestCounts();
 
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Signin signinForm = new Signin();
+            signinForm.Show();
         }
     }
     }

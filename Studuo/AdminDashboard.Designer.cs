@@ -69,12 +69,14 @@
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.managerequestpanel = new System.Windows.Forms.Panel();
             this.button15 = new System.Windows.Forms.Button();
-            this.button14 = new System.Windows.Forms.Button();
             this.button13 = new System.Windows.Forms.Button();
             this.textBox4 = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.dataGridView4 = new System.Windows.Forms.DataGridView();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
             this.sidepanel.SuspendLayout();
             this.contentHostpanel.SuspendLayout();
             this.overviewpanel.SuspendLayout();
@@ -88,6 +90,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.managerequestpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).BeginInit();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // sidepanel
@@ -199,9 +202,9 @@
             // contentHostpanel
             // 
             this.contentHostpanel.Controls.Add(this.overviewpanel);
+            this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Controls.Add(this.managetutorspanel);
             this.contentHostpanel.Controls.Add(this.managestudentspanel);
-            this.contentHostpanel.Controls.Add(this.managerequestpanel);
             this.contentHostpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.contentHostpanel.Location = new System.Drawing.Point(204, 0);
             this.contentHostpanel.Name = "contentHostpanel";
@@ -210,6 +213,7 @@
             // 
             // overviewpanel
             // 
+            this.overviewpanel.Controls.Add(this.panel3);
             this.overviewpanel.Controls.Add(this.label13);
             this.overviewpanel.Controls.Add(this.label14);
             this.overviewpanel.Controls.Add(this.dataGridView5);
@@ -259,16 +263,16 @@
             this.panel2.BackColor = System.Drawing.Color.IndianRed;
             this.panel2.Controls.Add(this.label16);
             this.panel2.Controls.Add(this.label12);
-            this.panel2.Location = new System.Drawing.Point(570, 106);
+            this.panel2.Location = new System.Drawing.Point(408, 104);
             this.panel2.Margin = new System.Windows.Forms.Padding(2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(347, 201);
+            this.panel2.Size = new System.Drawing.Size(295, 201);
             this.panel2.TabIndex = 2;
             // 
             // label16
             // 
             this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(161, 95);
+            this.label16.Location = new System.Drawing.Point(143, 94);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(41, 13);
             this.label16.TabIndex = 2;
@@ -278,7 +282,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(82, 17);
+            this.label12.Location = new System.Drawing.Point(43, 15);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(198, 20);
@@ -290,10 +294,10 @@
             this.panel1.BackColor = System.Drawing.Color.IndianRed;
             this.panel1.Controls.Add(this.label15);
             this.panel1.Controls.Add(this.label11);
-            this.panel1.Location = new System.Drawing.Point(140, 106);
+            this.panel1.Location = new System.Drawing.Point(51, 104);
             this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(342, 201);
+            this.panel1.Size = new System.Drawing.Size(308, 201);
             this.panel1.TabIndex = 1;
             // 
             // label15
@@ -309,7 +313,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(63, 17);
+            this.label11.Location = new System.Drawing.Point(46, 17);
             this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(226, 20);
@@ -541,7 +545,6 @@
             // managerequestpanel
             // 
             this.managerequestpanel.Controls.Add(this.button15);
-            this.managerequestpanel.Controls.Add(this.button14);
             this.managerequestpanel.Controls.Add(this.button13);
             this.managerequestpanel.Controls.Add(this.textBox4);
             this.managerequestpanel.Controls.Add(this.label10);
@@ -563,16 +566,6 @@
             this.button15.Text = "Delete Request";
             this.button15.UseVisualStyleBackColor = true;
             this.button15.Click += new System.EventHandler(this.button15_Click);
-            // 
-            // button14
-            // 
-            this.button14.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button14.Location = new System.Drawing.Point(586, 157);
-            this.button14.Name = "button14";
-            this.button14.Size = new System.Drawing.Size(122, 36);
-            this.button14.TabIndex = 5;
-            this.button14.Text = "Assign Tutor";
-            this.button14.UseVisualStyleBackColor = true;
             // 
             // button13
             // 
@@ -623,6 +616,37 @@
             this.dataGridView4.Size = new System.Drawing.Size(907, 471);
             this.dataGridView4.TabIndex = 0;
             // 
+            // panel3
+            // 
+            this.panel3.BackColor = System.Drawing.Color.IndianRed;
+            this.panel3.Controls.Add(this.label17);
+            this.panel3.Controls.Add(this.label18);
+            this.panel3.Location = new System.Drawing.Point(763, 104);
+            this.panel3.Margin = new System.Windows.Forms.Padding(2);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(295, 201);
+            this.panel3.TabIndex = 3;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Location = new System.Drawing.Point(139, 94);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(41, 13);
+            this.label17.TabIndex = 2;
+            this.label17.Text = "label17";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label18.Location = new System.Drawing.Point(43, 15);
+            this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(180, 20);
+            this.label18.TabIndex = 0;
+            this.label18.Text = "Total Onging Session";
+            // 
             // AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -654,6 +678,8 @@
             this.managerequestpanel.ResumeLayout(false);
             this.managerequestpanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView4)).EndInit();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -696,7 +722,6 @@
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox textBox4;
         private System.Windows.Forms.Button button15;
-        private System.Windows.Forms.Button button14;
         private System.Windows.Forms.Button button13;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label14;
@@ -707,5 +732,8 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label label18;
     }
 }

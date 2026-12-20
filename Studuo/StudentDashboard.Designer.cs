@@ -241,9 +241,9 @@
             this.label29.Location = new System.Drawing.Point(69, 21);
             this.label29.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(129, 20);
+            this.label29.Size = new System.Drawing.Size(156, 20);
             this.label29.TabIndex = 0;
-            this.label29.Text = "Your Requests";
+            this.label29.Text = "Requests Pending";
             // 
             // label3
             // 
