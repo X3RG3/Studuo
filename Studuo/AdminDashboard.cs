@@ -28,6 +28,7 @@ namespace Studuo
             LoadAdminName();
             ShowPanel(overviewpanel);
             FillAdminSessionsDataGridView();
+            LoadAdminCounts();
         }
 
 
@@ -112,10 +113,52 @@ namespace Studuo
             }
         }
 
+        private void LoadAdminCounts()
+        {
+            string query = @"SELECT
+            (SELECT COUNT(*) FROM Student) AS TotalStudents,
+            (SELECT COUNT(*) FROM Tutors) AS TotalTutors,
+            (SELECT COUNT(*) 
+             FROM Request 
+             WHERE Status = 'Accepted'
+               AND CAST(PreferedDate AS DATETIME) + CAST(PreferedTime AS DATETIME) > GETDATE()) AS UpcomingSessions,
+            (SELECT COUNT(*) 
+             FROM TutorRequests 
+             WHERE Status = 'Pending') AS PendingTutorRequests";
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlCommand cmd = new SqlCommand(query, connection))
+                    {
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                label15.Text = reader["TotalStudents"].ToString();
+                                label16.Text = reader["TotalTutors"].ToString();
+                                label17.Text = reader["UpcomingSessions"].ToString();
+                                label19.Text = reader["PendingTutorRequests"].ToString();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void button1_Click(object sender, EventArgs e)
         {
             ShowPanel(overviewpanel);
             FillAdminSessionsDataGridView();
+            LoadAdminCounts();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -827,6 +870,16 @@ namespace Studuo
         }
 
         private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label15_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label17_Click(object sender, EventArgs e)
         {
 
         }
