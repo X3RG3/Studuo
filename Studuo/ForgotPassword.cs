@@ -40,18 +40,19 @@ namespace Studuo
             }
             const string sql =
             @"SELECT Password
-                  FROM Users
-                  WHERE ID = @id
+                  FROM Student
+                  WHERE StudentId = @id
                     AND Email = @email
-                    AND DateOfBirth = @dob
-                    AND UniversityID = @uniId";
+                    AND DOB = @dob
+                    AND UID = @uniId";
+            
 
             try
             {
                 using (var con = new SqlConnection(connectionString))
                 using (var cmd = new SqlCommand(sql, con))
                 {
-                    // Parameters protect against SQL injection
+                    
                     cmd.Parameters.AddWithValue("@id", id);
                     cmd.Parameters.AddWithValue("@email", email);
                     cmd.Parameters.Add("@dob", SqlDbType.Date).Value = dob;
@@ -81,6 +82,4 @@ namespace Studuo
     }
 }
 
-        }
-    }
-}
+    

@@ -54,14 +54,14 @@ namespace Studuo
             }
 
             string query;
-            if (radioButton1.Checked)          // Student
+            if (radioButton1.Checked)        
             {
                 query = @"SELECT COUNT(*) FROM Student
                         WHERE StudentId = @Id
                         AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
                         ";
             }
-            else if (radioButton2.Checked)     // Tutor
+            else if (radioButton2.Checked)     
             {
                 query = @"SELECT COUNT(*) FROM Student S
                             INNER JOIN Tutors T ON T.StudentId = S.StudentId
@@ -69,7 +69,7 @@ namespace Studuo
                             AND S.Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
                             AND T.IsActive = 1";
             }
-            else                               // Admin
+            else                               
             {
                 query = @"SELECT COUNT(*) FROM Admins
                         WHERE AdminId = @Id

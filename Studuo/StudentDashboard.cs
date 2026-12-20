@@ -208,14 +208,14 @@ namespace Studuo
             }
             string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
 
-            // Get values from textboxes
+            
             string newName = textBox1.Text.Trim();
             string newUniversityID = textBox5.Text.Trim();
             string newEmail = textBox3.Text.Trim();
             string newDepartment = textBox4.Text.Trim();
             DateTime newDateOfBirth = dateTimePicker1.Value.Date;
 
-            // Validation
+            
             if (string.IsNullOrWhiteSpace(newName) ||
                 string.IsNullOrWhiteSpace(newUniversityID) ||
                 string.IsNullOrWhiteSpace(newEmail) ||
@@ -229,7 +229,7 @@ namespace Studuo
                 return;
             }
 
-            // SQL Update Query
+            
             string query = @"UPDATE Student
                  SET Name = @Name,
                      UId = @UId,
@@ -284,12 +284,12 @@ namespace Studuo
         {
             string connectionString = "data source=X3RGE\\SQLEXPRESS; database=PP; integrated security=SSPI";
 
-            // Get values from textboxes
+            
             string currentPassword = textBox8.Text.Trim();
             string newPassword = textBox7.Text.Trim();
             string confirmPassword = textBox6.Text.Trim();
 
-            // Validation: Empty fields
+            
             if (string.IsNullOrWhiteSpace(currentPassword) ||
                 string.IsNullOrWhiteSpace(newPassword) ||
                 string.IsNullOrWhiteSpace(confirmPassword))
@@ -302,7 +302,7 @@ namespace Studuo
                 return;
             }
 
-            // Check if new password and confirm password match
+            
             if (newPassword != confirmPassword)
             {
                 MessageBox.Show("New password and confirm password do not match!",
@@ -317,7 +317,7 @@ namespace Studuo
             {
                 connection.Open();
 
-                // Check current password
+                
                 string checkQuery = "SELECT Password FROM Student WHERE StudentID = @StudentID";
 
                 using (SqlCommand command = new SqlCommand(checkQuery, connection))
@@ -338,7 +338,7 @@ namespace Studuo
                     }
                 }
 
-                // Update password
+                
                 string updateQuery = "UPDATE Student SET Password = @NewPassword WHERE StudentID = @StudentID";
 
                 using (SqlCommand command = new SqlCommand(updateQuery, connection))
@@ -355,7 +355,7 @@ namespace Studuo
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
 
-                        // Clear password fields
+                        
                         textBox8.Clear();
                         textBox7.Clear();
                         textBox6.Clear();
@@ -380,7 +380,7 @@ namespace Studuo
         {
             string connectionString = "data source=X3RGE\\SQLEXPRESS;database=PP;integrated security=SSPI";
 
-            // Get values from form
+            
             string subject = textBox9.Text.Trim();
             string topic = textBox10.Text.Trim();
             string description = textBox11.Text.Trim();
@@ -388,7 +388,7 @@ namespace Studuo
             DateTime preferredDate = dateTimePicker2.Value.Date;
             TimeSpan preferredTime = dateTimePicker3.Value.TimeOfDay;
 
-            // Validation
+            
             if (string.IsNullOrWhiteSpace(subject) ||
                 string.IsNullOrWhiteSpace(topic) ||
                 string.IsNullOrWhiteSpace(description))
@@ -405,7 +405,6 @@ namespace Studuo
 
 
 
-            // Date Validation
             if (preferredDate < DateTime.Today)
             {
                 MessageBox.Show(
@@ -429,7 +428,7 @@ namespace Studuo
                 return;
             }
 
-            // Confirmation Dialog
+           
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to submit this request?",
                 "Confirm Request",
@@ -490,7 +489,6 @@ namespace Studuo
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Parameters
                         command.Parameters.AddWithValue("@StudentId", studentId);
                         command.Parameters.AddWithValue("@ATutorId", DBNull.Value);
                         command.Parameters.AddWithValue("@Subject", subject);
@@ -506,7 +504,7 @@ namespace Studuo
                     }
                 }
 
-                // Success
+                
                 if (requestId >= 2000)
                 {
                     MessageBox.Show(
@@ -517,7 +515,7 @@ namespace Studuo
                         MessageBoxIcon.Information
                     );
 
-                    // Clear form fields
+                    
                     textBox9.Clear();
                     textBox10.Clear();
                     textBox11.Clear();
@@ -551,11 +549,11 @@ namespace Studuo
         {
             string connectionString = "data source=X3RGE\\SQLEXPRESS;database=PP;integrated security=SSPI";
 
-            // Get values from form
+            
             string cgpaText = textBox12.Text.Trim();
             string nid = textBox13.Text.Trim();
 
-            // Validation
+            
             if (string.IsNullOrWhiteSpace(cgpaText) ||
                 string.IsNullOrWhiteSpace(nid))
             {
@@ -569,7 +567,7 @@ namespace Studuo
                 return;
             }
 
-            // CGPA Validation
+            
             decimal cgpa;
 
             if (!decimal.TryParse(cgpaText, NumberStyles.Float,
@@ -586,10 +584,10 @@ namespace Studuo
                 return;
             }
 
-            // Round CGPA to 2 decimal places
+            
             cgpa = Math.Round(cgpa, 2);
 
-            // NID Validation
+            
             if (nid.Length > 50)
             {
                 MessageBox.Show(
@@ -602,7 +600,7 @@ namespace Studuo
                 return;
             }
 
-            // Terms and Conditions Validation
+            
             if (!radioButton1.Checked)
             {
                 MessageBox.Show(
@@ -615,7 +613,7 @@ namespace Studuo
                 return;
             }
 
-            // Confirmation Dialog
+            
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to apply for Tutor?",
                 "Confirm Application",
@@ -628,7 +626,7 @@ namespace Studuo
                 return;
             }
 
-            // SQL Query
+            
             string query = @"
                         SET XACT_ABORT ON;
                         BEGIN TRANSACTION;
@@ -657,7 +655,7 @@ namespace Studuo
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Parameters
+                        
                         command.Parameters.AddWithValue("@StudentId", studentId);
                         command.Parameters.AddWithValue("@Cgpa", cgpa);
                         command.Parameters.AddWithValue("@Nid", nid);
@@ -668,7 +666,7 @@ namespace Studuo
                     }
                 }
 
-                // Success Message
+                
                 if (applicationId > 0)
                 {
                     MessageBox.Show(
@@ -680,7 +678,7 @@ namespace Studuo
                         MessageBoxIcon.Information
                     );
 
-                    // Clear form fields
+                    
                     textBox12.Clear();
                     textBox13.Clear();
 

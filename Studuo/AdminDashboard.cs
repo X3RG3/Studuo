@@ -278,7 +278,7 @@ namespace Studuo
 
                 try
                 {
-                    // 1) Make sure the student exists
+                    
                     using (SqlCommand checkCmd = new SqlCommand(
                         "SELECT COUNT(*) FROM Student WHERE StudentId = @Id", connection, transaction))
                     {
@@ -293,19 +293,19 @@ namespace Studuo
                         }
                     }
 
-                    // 2) Delete everything linked to this student, child tables first
+                    
                     string[] cleanupQueries =
                     {
-                // requests this person was tutoring go back to the pending pool
+                
                 "UPDATE Request SET ATutorId = NULL, Status = 'Pending' WHERE ATutorId = @Id",
 
-                // requests this person made as a student
+                
                 "DELETE FROM Request WHERE StudentId = @Id",
 
-                // tutor application (pending/rejected)
+                
                 "DELETE FROM TutorRequests WHERE StudentId = @Id",
 
-                // approved tutor profile
+                
                 "DELETE FROM Tutors WHERE StudentId = @Id"
             };
 
@@ -318,7 +318,7 @@ namespace Studuo
                         }
                     }
 
-                    // 3) Finally delete the student
+                    
                     int rowsAffected;
                     using (SqlCommand cmd = new SqlCommand(
                         "DELETE FROM Student WHERE StudentId = @Id", connection, transaction))
