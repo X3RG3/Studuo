@@ -34,9 +34,6 @@
             this.overviewpanel = new System.Windows.Forms.Panel();
             this.label35 = new System.Windows.Forms.Label();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label33 = new System.Windows.Forms.Label();
-            this.label34 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label31 = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
@@ -113,7 +110,6 @@
             this.contentpanel.SuspendLayout();
             this.overviewpanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
-            this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
             this.requestpanel.SuspendLayout();
@@ -153,7 +149,6 @@
             // 
             this.overviewpanel.Controls.Add(this.label35);
             this.overviewpanel.Controls.Add(this.dataGridView2);
-            this.overviewpanel.Controls.Add(this.panel3);
             this.overviewpanel.Controls.Add(this.panel2);
             this.overviewpanel.Controls.Add(this.panel1);
             this.overviewpanel.Controls.Add(this.label3);
@@ -167,11 +162,11 @@
             // label35
             // 
             this.label35.AutoSize = true;
-            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label35.Location = new System.Drawing.Point(388, 339);
             this.label35.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(254, 25);
+            this.label35.Size = new System.Drawing.Size(278, 25);
             this.label35.TabIndex = 5;
             this.label35.Text = "Your Upcomming Session/s";
             // 
@@ -186,52 +181,21 @@
             this.dataGridView2.Size = new System.Drawing.Size(894, 369);
             this.dataGridView2.TabIndex = 4;
             // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.IndianRed;
-            this.panel3.Controls.Add(this.label33);
-            this.panel3.Controls.Add(this.label34);
-            this.panel3.Location = new System.Drawing.Point(736, 132);
-            this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(220, 176);
-            this.panel3.TabIndex = 3;
-            // 
-            // label33
-            // 
-            this.label33.AutoSize = true;
-            this.label33.Location = new System.Drawing.Point(88, 93);
-            this.label33.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label33.Name = "label33";
-            this.label33.Size = new System.Drawing.Size(41, 13);
-            this.label33.TabIndex = 1;
-            this.label33.Text = "label33";
-            // 
-            // label34
-            // 
-            this.label34.AutoSize = true;
-            this.label34.Location = new System.Drawing.Point(69, 21);
-            this.label34.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(78, 13);
-            this.label34.TabIndex = 0;
-            this.label34.Text = "Sessions Done";
-            // 
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.IndianRed;
             this.panel2.Controls.Add(this.label31);
             this.panel2.Controls.Add(this.label32);
-            this.panel2.Location = new System.Drawing.Point(394, 132);
+            this.panel2.Location = new System.Drawing.Point(640, 132);
             this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(220, 176);
+            this.panel2.Size = new System.Drawing.Size(308, 176);
             this.panel2.TabIndex = 3;
             // 
             // label31
             // 
             this.label31.AutoSize = true;
-            this.label31.Location = new System.Drawing.Point(88, 93);
+            this.label31.Location = new System.Drawing.Point(140, 93);
             this.label31.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label31.Name = "label31";
             this.label31.Size = new System.Drawing.Size(41, 13);
@@ -241,28 +205,29 @@
             // label32
             // 
             this.label32.AutoSize = true;
+            this.label32.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label32.Location = new System.Drawing.Point(70, 21);
             this.label32.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(101, 13);
+            this.label32.Size = new System.Drawing.Size(167, 20);
             this.label32.TabIndex = 0;
-            this.label32.Text = "Accepted Requests";
+            this.label32.Text = "Requests Accepted";
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.IndianRed;
             this.panel1.Controls.Add(this.label30);
             this.panel1.Controls.Add(this.label29);
-            this.panel1.Location = new System.Drawing.Point(62, 132);
+            this.panel1.Location = new System.Drawing.Point(145, 132);
             this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(220, 176);
+            this.panel1.Size = new System.Drawing.Size(300, 176);
             this.panel1.TabIndex = 2;
             // 
             // label30
             // 
             this.label30.AutoSize = true;
-            this.label30.Location = new System.Drawing.Point(88, 93);
+            this.label30.Location = new System.Drawing.Point(109, 93);
             this.label30.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label30.Name = "label30";
             this.label30.Size = new System.Drawing.Size(41, 13);
@@ -272,10 +237,11 @@
             // label29
             // 
             this.label29.AutoSize = true;
+            this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label29.Location = new System.Drawing.Point(69, 21);
             this.label29.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(77, 13);
+            this.label29.Size = new System.Drawing.Size(129, 20);
             this.label29.TabIndex = 0;
             this.label29.Text = "Your Requests";
             // 
@@ -1083,8 +1049,6 @@
             this.overviewpanel.ResumeLayout(false);
             this.overviewpanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -1176,9 +1140,6 @@
         private System.Windows.Forms.Button button12;
         private System.Windows.Forms.Button button11;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label33;
-        private System.Windows.Forms.Label label34;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label31;
         private System.Windows.Forms.Label label32;
