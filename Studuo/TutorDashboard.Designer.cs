@@ -287,11 +287,11 @@
             // label35
             // 
             this.label35.AutoSize = true;
-            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label35.Location = new System.Drawing.Point(352, 371);
             this.label35.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label35.Name = "label35";
-            this.label35.Size = new System.Drawing.Size(348, 31);
+            this.label35.Size = new System.Drawing.Size(372, 31);
             this.label35.TabIndex = 10;
             this.label35.Text = "Your Upcomming Session/s";
             // 
@@ -315,13 +315,13 @@
             this.panel3.Location = new System.Drawing.Point(553, 143);
             this.panel3.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(220, 176);
+            this.panel3.Size = new System.Drawing.Size(316, 176);
             this.panel3.TabIndex = 7;
             // 
             // label33
             // 
             this.label33.AutoSize = true;
-            this.label33.Location = new System.Drawing.Point(88, 93);
+            this.label33.Location = new System.Drawing.Point(145, 93);
             this.label33.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label33.Name = "label33";
             this.label33.Size = new System.Drawing.Size(41, 13);
@@ -331,28 +331,29 @@
             // label34
             // 
             this.label34.AutoSize = true;
+            this.label34.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label34.Location = new System.Drawing.Point(69, 21);
             this.label34.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label34.Name = "label34";
-            this.label34.Size = new System.Drawing.Size(78, 13);
+            this.label34.Size = new System.Drawing.Size(196, 20);
             this.label34.TabIndex = 0;
-            this.label34.Text = "Sessions Done";
+            this.label34.Text = "New Requests on Feed";
             // 
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.IndianRed;
             this.panel2.Controls.Add(this.label31);
             this.panel2.Controls.Add(this.label32);
-            this.panel2.Location = new System.Drawing.Point(246, 143);
+            this.panel2.Location = new System.Drawing.Point(164, 143);
             this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(220, 176);
+            this.panel2.Size = new System.Drawing.Size(302, 176);
             this.panel2.TabIndex = 8;
             // 
             // label31
             // 
             this.label31.AutoSize = true;
-            this.label31.Location = new System.Drawing.Point(88, 93);
+            this.label31.Location = new System.Drawing.Point(135, 93);
             this.label31.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label31.Name = "label31";
             this.label31.Size = new System.Drawing.Size(41, 13);
@@ -362,10 +363,11 @@
             // label32
             // 
             this.label32.AutoSize = true;
-            this.label32.Location = new System.Drawing.Point(70, 21);
+            this.label32.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label32.Location = new System.Drawing.Point(72, 21);
             this.label32.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(101, 13);
+            this.label32.Size = new System.Drawing.Size(167, 20);
             this.label32.TabIndex = 0;
             this.label32.Text = "Accepted Requests";
             // 
