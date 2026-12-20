@@ -65,6 +65,7 @@ namespace Studuo
                     {
                         MessageBox.Show("Your password is: " + result.ToString(),
                             "Password found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        this.Hide();
                     }
                     else
                     {
