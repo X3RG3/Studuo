@@ -824,6 +824,7 @@
             this.ClientSize = new System.Drawing.Size(1284, 811);
             this.Controls.Add(this.contentHostpanel);
             this.Controls.Add(this.sidepanel);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "AdminDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AdminDashboard";

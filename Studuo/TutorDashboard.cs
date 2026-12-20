@@ -452,6 +452,109 @@ namespace Studuo
         {
 
         }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            string idText = textBox2.Text.Trim();
+
+            if (!int.TryParse(idText, out int requestId))
+            {
+                MessageBox.Show("Please enter a valid Request ID.");
+                return;
+            }
+
+            dataGridView2.ClearSelection();
+
+            foreach (DataGridViewRow row in dataGridView2.Rows)
+            {
+                if (row.IsNewRow) continue;
+
+                if (Convert.ToInt32(row.Cells["RequestId"].Value) == requestId)
+                {
+                    row.Selected = true;
+                    dataGridView2.CurrentCell = row.Cells[0];
+
+                    MessageBox.Show("Request selected successfully!");
+                    return;
+                }
+            }
+
+            MessageBox.Show("Request ID not found in your accepted requests.");
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            string idText = textBox2.Text.Trim();
+
+            if (!int.TryParse(idText, out int requestId))
+            {
+                MessageBox.Show("Please enter a valid Request ID.");
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to cancel this request?",
+                "Confirm Cancellation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result != DialogResult.Yes)
+                return;
+
+            string query = @"
+                        UPDATE Request
+                            SET ATutorId = NULL,
+                                Status = 'Pending'
+                            WHERE RequestId = @RequestId
+                            AND ATutorId = @TutorId
+                            AND Status = 'Accepted'";
+
+            try
+            {
+                using (SqlConnection connection =
+                       new SqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    using (SqlCommand cmd =
+                           new SqlCommand(query, connection))
+                    {
+                        cmd.Parameters.AddWithValue("@RequestId", requestId);
+                        cmd.Parameters.AddWithValue("@TutorId", tutorId);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show(
+                                "Request cancelled successfully!",
+                                "Success",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information
+                            );
+
+                            textBox2.Clear();
+
+                            FillAcceptedRequestDataGridView();
+                            FillTutorSessionsDataGridView();
+                            FillRequestFeedDataGridView();
+                            LoadTutorRequestCounts();
+                        }
+                        else
+                        {
+                            MessageBox.Show(
+                                "Request not found or already cancelled."
+                            );
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
     }
     }
     
