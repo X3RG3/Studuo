@@ -84,7 +84,7 @@
             this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button2.FlatAppearance.BorderSize = 0;
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Location = new System.Drawing.Point(316, 642);
+            this.button2.Location = new System.Drawing.Point(319, 661);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(222, 46);
             this.button2.TabIndex = 17;
@@ -97,7 +97,7 @@
             this.checkBox1.AutoSize = true;
             this.checkBox1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.checkBox1.Font = new System.Drawing.Font("Lucida Bright", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox1.Location = new System.Drawing.Point(444, 577);
+            this.checkBox1.Location = new System.Drawing.Point(444, 614);
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(57, 19);
             this.checkBox1.TabIndex = 1;
@@ -111,7 +111,7 @@
             this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button1.FlatAppearance.BorderSize = 0;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(88, 642);
+            this.button1.Location = new System.Drawing.Point(71, 661);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(222, 46);
             this.button1.TabIndex = 1;
@@ -123,7 +123,7 @@
             // 
             this.radioButton2.AutoSize = true;
             this.radioButton2.Font = new System.Drawing.Font("Lucida Bright", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButton2.Location = new System.Drawing.Point(226, 417);
+            this.radioButton2.Location = new System.Drawing.Point(226, 454);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(67, 19);
             this.radioButton2.TabIndex = 16;
@@ -135,7 +135,7 @@
             this.radioButton1.AutoSize = true;
             this.radioButton1.Checked = true;
             this.radioButton1.Font = new System.Drawing.Font("Lucida Bright", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.radioButton1.Location = new System.Drawing.Point(128, 417);
+            this.radioButton1.Location = new System.Drawing.Point(128, 454);
             this.radioButton1.Name = "radioButton1";
             this.radioButton1.Size = new System.Drawing.Size(52, 19);
             this.radioButton1.TabIndex = 1;
@@ -146,7 +146,7 @@
             // dateTimePicker1
             // 
             this.dateTimePicker1.Font = new System.Drawing.Font("Lucida Bright", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateTimePicker1.Location = new System.Drawing.Point(88, 486);
+            this.dateTimePicker1.Location = new System.Drawing.Point(88, 523);
             this.dateTimePicker1.Name = "dateTimePicker1";
             this.dateTimePicker1.Size = new System.Drawing.Size(259, 25);
             this.dateTimePicker1.TabIndex = 15;
@@ -155,7 +155,7 @@
             // 
             this.textBox5.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.textBox5.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox5.Location = new System.Drawing.Point(88, 567);
+            this.textBox5.Location = new System.Drawing.Point(88, 604);
             this.textBox5.Name = "textBox5";
             this.textBox5.Size = new System.Drawing.Size(332, 29);
             this.textBox5.TabIndex = 14;
@@ -165,7 +165,7 @@
             // 
             this.textBox4.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.textBox4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox4.Location = new System.Drawing.Point(88, 336);
+            this.textBox4.Location = new System.Drawing.Point(88, 373);
             this.textBox4.Multiline = true;
             this.textBox4.Name = "textBox4";
             this.textBox4.Size = new System.Drawing.Size(332, 35);
@@ -205,7 +205,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Palatino Linotype", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(84, 529);
+            this.label7.Location = new System.Drawing.Point(84, 566);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(82, 22);
             this.label7.TabIndex = 8;
@@ -215,7 +215,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Palatino Linotype", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(84, 449);
+            this.label6.Location = new System.Drawing.Point(84, 486);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(105, 22);
             this.label6.TabIndex = 7;
@@ -235,7 +235,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Palatino Linotype", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(84, 374);
+            this.label5.Location = new System.Drawing.Point(84, 411);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(68, 22);
             this.label5.TabIndex = 6;
@@ -255,7 +255,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Palatino Linotype", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(84, 300);
+            this.label4.Location = new System.Drawing.Point(84, 337);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(58, 22);
             this.label4.TabIndex = 5;
@@ -273,6 +273,7 @@
             // 
             // comboBox1
             // 
+            this.comboBox1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.comboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Items.AddRange(new object[] {
@@ -284,9 +285,9 @@
             "Arch",
             "DS",
             "CNCS"});
-            this.comboBox1.Location = new System.Drawing.Point(190, 260);
+            this.comboBox1.Location = new System.Drawing.Point(88, 296);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(121, 21);
+            this.comboBox1.Size = new System.Drawing.Size(230, 21);
             this.comboBox1.TabIndex = 1;
             // 
             // Signup

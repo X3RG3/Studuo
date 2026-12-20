@@ -38,6 +38,8 @@
             this.button2 = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.panel5 = new System.Windows.Forms.Panel();
+            this.panel6 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -62,9 +64,10 @@
             this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button3.FlatAppearance.BorderSize = 0;
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Location = new System.Drawing.Point(39, 204);
+            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button3.Location = new System.Drawing.Point(39, 195);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(147, 36);
+            this.button3.Size = new System.Drawing.Size(156, 47);
             this.button3.TabIndex = 4;
             this.button3.Text = "Get Started";
             this.button3.UseVisualStyleBackColor = false;
@@ -73,22 +76,22 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Lucida Bright", 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Font = new System.Drawing.Font("Lucida Bright", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(34, 71);
+            this.label3.Location = new System.Drawing.Point(33, 102);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(313, 26);
+            this.label3.Size = new System.Drawing.Size(361, 31);
             this.label3.TabIndex = 5;
             this.label3.Text = "one learner and one tutor.";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Lucida Bright", 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Lucida Bright", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(34, 24);
+            this.label2.Location = new System.Drawing.Point(33, 55);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(162, 26);
+            this.label2.Size = new System.Drawing.Size(188, 31);
             this.label2.TabIndex = 4;
             this.label2.Text = "A study duo,";
             // 
@@ -107,11 +110,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Lucida Bright", 17F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Lucida Fax", 29F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(34, 31);
+            this.label1.Location = new System.Drawing.Point(31, 21);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(94, 26);
+            this.label1.Size = new System.Drawing.Size(164, 44);
             this.label1.TabIndex = 2;
             this.label1.Text = "Studuo";
             // 
@@ -121,9 +124,10 @@
             this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button1.FlatAppearance.BorderSize = 0;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Location = new System.Drawing.Point(1187, 21);
+            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(1148, 21);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(85, 36);
+            this.button1.Size = new System.Drawing.Size(114, 44);
             this.button1.TabIndex = 2;
             this.button1.Text = "Create New Account";
             this.button1.UseVisualStyleBackColor = false;
@@ -135,9 +139,10 @@
             this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button2.FlatAppearance.BorderSize = 0;
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Location = new System.Drawing.Point(1076, 21);
+            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Location = new System.Drawing.Point(1026, 21);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(85, 36);
+            this.button2.Size = new System.Drawing.Size(85, 44);
             this.button2.TabIndex = 3;
             this.button2.Text = "Signin";
             this.button2.UseVisualStyleBackColor = false;
@@ -145,6 +150,8 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.panel6);
+            this.panel3.Controls.Add(this.panel5);
             this.panel3.Controls.Add(this.panel4);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel3.Location = new System.Drawing.Point(0, 347);
@@ -156,10 +163,28 @@
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel4.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.panel4.Location = new System.Drawing.Point(65, 99);
+            this.panel4.Location = new System.Drawing.Point(72, 118);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(257, 176);
+            this.panel4.Size = new System.Drawing.Size(275, 192);
             this.panel4.TabIndex = 0;
+            // 
+            // panel5
+            // 
+            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.panel5.Location = new System.Drawing.Point(480, 118);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(275, 192);
+            this.panel5.TabIndex = 1;
+            // 
+            // panel6
+            // 
+            this.panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.panel6.Location = new System.Drawing.Point(916, 118);
+            this.panel6.Name = "panel6";
+            this.panel6.Size = new System.Drawing.Size(275, 192);
+            this.panel6.TabIndex = 2;
             // 
             // LeadingPage
             // 
@@ -193,6 +218,8 @@
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel panel6;
     }
 }
 
