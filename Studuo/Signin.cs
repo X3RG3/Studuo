@@ -73,7 +73,7 @@ namespace Studuo
             {
                 query = @"SELECT COUNT(*) FROM Admins
                         WHERE AdminId = @Id
-                        AND Passoword COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
+                        AND Password COLLATE SQL_Latin1_General_CP1_CS_AS = @Password
                         ";
             }
 

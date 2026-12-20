@@ -24,7 +24,7 @@ namespace Studuo
 
             string name = textBox1.Text.Trim();
             string uid = textBox2.Text.Trim();
-            string department = textBox3.Text.Trim();
+            string department = comboBox1.Text.Trim();
             string email = textBox4.Text.Trim();
             string password = textBox5.Text.Trim();
 
@@ -78,9 +78,9 @@ namespace Studuo
                 FROM Student WITH (UPDLOCK, HOLDLOCK);
 
                 INSERT INTO dbo.Student
-                (StudentId, UId, Name, Email, Gender, DOB, Password, Department, IsTutor,PendingReq)
+                (StudentId, UId, Name, Email, Gender, DOB, Password, Department, IsTutor)
                 VALUES
-                (@StudentId, @UId, @Name, @Email, @Gender, @DOB, @Password, @Department, 0, 0);
+                (@StudentId, @UId, @Name, @Email, @Gender, @DOB, @Password, @Department, 0);
 
                 COMMIT TRANSACTION;
 
