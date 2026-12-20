@@ -349,15 +349,13 @@ namespace Studuo
         {
             string query = @"SELECT 
                     T.TutorId,
-                    T.StudentId,
-                    S.UId,
+                    S.UId as UniversityId,
                     S.Name,
                     S.Email,
                     S.Gender,
                     S.DOB,
                     T.Cgpa,
-                    T.Nid,
-                    T.IsActive
+                    T.Nid
                  FROM Tutors T
                  INNER JOIN Student S
                  ON T.StudentId = S.StudentId";
@@ -379,7 +377,7 @@ namespace Studuo
         }
         private void FillTutorDataGridView2()
         {
-            string query = @"SELECT R.TutorRequestId, R.StudentId, S.UId, S.Name, S.Email,
+            string query = @"SELECT R.TutorRequestId, R.StudentId, S.UId as UniversityId, S.Name, S.Email,
                         S.Gender, S.DOB, R.Cgpa, R.Nid, R.Status, R.RequestDate
                  FROM TutorRequests R
                  INNER JOIN Student S ON R.StudentId = S.StudentId
@@ -878,6 +876,11 @@ namespace Studuo
         }
 
         private void label17_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
         {
 
         }

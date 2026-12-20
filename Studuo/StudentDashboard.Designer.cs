@@ -704,10 +704,11 @@
             // 
             // button12
             // 
+            this.button12.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button12.Location = new System.Drawing.Point(638, 123);
+            this.button12.Location = new System.Drawing.Point(691, 127);
             this.button12.Name = "button12";
-            this.button12.Size = new System.Drawing.Size(100, 23);
+            this.button12.Size = new System.Drawing.Size(130, 47);
             this.button12.TabIndex = 4;
             this.button12.Text = "Delete Request";
             this.button12.UseVisualStyleBackColor = true;
@@ -715,10 +716,11 @@
             // 
             // button11
             // 
+            this.button11.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button11.Location = new System.Drawing.Point(505, 123);
+            this.button11.Location = new System.Drawing.Point(519, 127);
             this.button11.Name = "button11";
-            this.button11.Size = new System.Drawing.Size(75, 23);
+            this.button11.Size = new System.Drawing.Size(137, 47);
             this.button11.TabIndex = 3;
             this.button11.Text = "Select";
             this.button11.UseVisualStyleBackColor = true;
@@ -727,9 +729,10 @@
             // textBox14
             // 
             this.textBox14.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox14.Location = new System.Drawing.Point(133, 126);
+            this.textBox14.Location = new System.Drawing.Point(191, 126);
+            this.textBox14.Multiline = true;
             this.textBox14.Name = "textBox14";
-            this.textBox14.Size = new System.Drawing.Size(306, 20);
+            this.textBox14.Size = new System.Drawing.Size(306, 48);
             this.textBox14.TabIndex = 2;
             this.textBox14.TextChanged += new System.EventHandler(this.textBox14_TextChanged);
             // 
@@ -754,7 +757,7 @@
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(860, 339);
+            this.dataGridView1.Size = new System.Drawing.Size(860, 455);
             this.dataGridView1.TabIndex = 0;
             // 
             // becometutorpanel
