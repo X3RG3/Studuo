@@ -447,6 +447,11 @@ namespace Studuo
             Signin signinForm = new Signin();
             signinForm.Show();
         }
+
+        private void myprofilepanel_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
     }
     
