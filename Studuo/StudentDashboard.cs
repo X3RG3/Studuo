@@ -35,6 +35,7 @@ namespace Studuo
             dateTimePicker3.Format = DateTimePickerFormat.Custom;
             dateTimePicker3.CustomFormat = "hh:mm tt";
             dateTimePicker3.ShowUpDown = true;
+            FillUpcomingSessionsDataGridView();
 
         }
 
@@ -80,6 +81,39 @@ namespace Studuo
         private void button1_Click(object sender, EventArgs e)
         {
             ShowPanel(overviewpanel);
+            LoadStudentName();
+            FillUpcomingSessionsDataGridView();
+        }
+        private void FillUpcomingSessionsDataGridView()
+        {
+            string query = @"SELECT 
+            s.Name AS [Tutor Name],
+            r.Subject,
+            r.Topic,
+            FORMAT(r.PreferedDate, 'dd MMM yyyy') AS [Date],
+            FORMAT(CAST(r.PreferedTime AS DATETIME), 'hh:mm tt') AS [Time]
+                    FROM Request r
+                    INNER JOIN Student s ON r.ATutorId = s.StudentId
+                    WHERE r.StudentId = @StudentId
+                    AND r.Status = 'Accepted'
+                    AND CAST(r.PreferedDate AS DATETIME) + CAST(r.PreferedTime AS DATETIME) > GETDATE()
+                    ORDER BY r.PreferedDate, r.PreferedTime";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    command.Parameters.AddWithValue("@StudentId", studentId);
+                    con.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        DataTable dataTable = new DataTable();
+                        dataTable.Load(reader);
+                        dataGridView2.DataSource = dataTable;
+                    }
+                }
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)

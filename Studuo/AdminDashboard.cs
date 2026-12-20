@@ -27,6 +27,7 @@ namespace Studuo
             this.adminId = adminId;
             LoadAdminName();
             ShowPanel(overviewpanel);
+            FillAdminSessionsDataGridView();
         }
 
 
@@ -40,7 +41,6 @@ namespace Studuo
             overviewpanel.Visible = false;
             managestudentspanel.Visible = false;
             managerequestpanel.Visible = false;
-            addmoderatorpanel.Visible = false;
             managetutorspanel.Visible = false;
 
             selectedPanel.Visible = true;
@@ -71,10 +71,51 @@ namespace Studuo
                 }
             }
         }
+        private void FillAdminSessionsDataGridView()
+        {
+            string query = @"SELECT 
+            r.RequestId,
+            st.Name AS [Student Name],
+            tu.Name AS [Tutor Name],
+            r.Subject,
+            r.Topic,
+            FORMAT(r.PreferedDate, 'dd MMM yyyy') AS [Date],
+            FORMAT(CAST(r.PreferedTime AS DATETIME), 'hh:mm tt') AS [Time]
+        FROM Request r
+        INNER JOIN Student st ON r.StudentId = st.StudentId
+        INNER JOIN Student tu ON r.ATutorId = tu.StudentId
+        WHERE r.Status = 'Accepted'
+          AND CAST(r.PreferedDate AS DATETIME) + CAST(r.PreferedTime AS DATETIME) > GETDATE()
+        ORDER BY r.PreferedDate, r.PreferedTime";
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    using (SqlCommand command = new SqlCommand(query, con))
+                    {
+                        con.Open();
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            DataTable dataTable = new DataTable();
+                            dataTable.Load(reader);
+                            dataGridView5.DataSource = dataTable;
+                        }
+                    }
+                }
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Database Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
         private void button1_Click(object sender, EventArgs e)
         {
             ShowPanel(overviewpanel);
+            FillAdminSessionsDataGridView();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -785,6 +826,10 @@ namespace Studuo
             }
         }
 
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
     }
     }
     

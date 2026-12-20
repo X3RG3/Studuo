@@ -25,6 +25,34 @@ namespace Studuo
             InitializeComponent();
             this.tutorId = tutorId;
             ShowPanel(overviewpanel);
+            LoadTutorName();
+            FillTutorSessionsDataGridView();
+        }
+
+        private void LoadTutorName()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+
+                string query = "SELECT Name FROM Student WHERE StudentID = @id";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@id", tutorId);
+
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null && result != DBNull.Value)
+                    {
+                        label9.Text = "Welcome, " + result.ToString();
+                    }
+                    else
+                    {
+                        label9.Text = "Welcome, Student";
+                    }
+                }
+            }
         }
         private void ShowPanel(Panel selectedPanel)
         {
@@ -205,6 +233,7 @@ namespace Studuo
 
                         textBox1.Clear();
                         FillRequestFeedDataGridView();
+                        FillTutorSessionsDataGridView();
                     }
                     else
                     {
@@ -328,6 +357,45 @@ namespace Studuo
         {
             ShowPanel(myprofilepanel);
             loadProfileData();
+
+        }
+        private void FillTutorSessionsDataGridView()
+        {
+            string query = @"SELECT 
+            r.RequestId,
+            s.Name AS [Student Name],
+            r.Subject, 
+            r.Topic,
+                        FORMAT(r.PreferedDate, 'dd MMM yyyy') AS [Date],
+                        FORMAT(CAST(r.PreferedTime AS DATETIME), 'hh:mm tt') AS [Time]
+                        FROM Request r
+                    INNER JOIN Student s ON r.StudentId = s.StudentId
+                    WHERE r.ATutorId = @TutorId
+                    AND r.Status = 'Accepted'
+                    AND CAST(r.PreferedDate AS DATETIME) + CAST(r.PreferedTime AS DATETIME) > GETDATE()
+                        ORDER BY r.PreferedDate, r.PreferedTime";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                using (SqlCommand command = new SqlCommand(query, con))
+                {
+                    command.Parameters.AddWithValue("@TutorId", tutorId);
+                    con.Open();
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        DataTable dataTable = new DataTable();
+                        dataTable.Load(reader);
+                        dataGridView3.DataSource = dataTable;
+                    }
+                }
+            }
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            ShowPanel(overviewpanel);
+            FillTutorSessionsDataGridView();
+            FillAcceptedRequestDataGridView();
 
         }
     }
